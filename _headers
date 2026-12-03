@@ -1,0 +1,13 @@
+# En-têtes de sécurité (appliqués automatiquement par Netlify ou Cloudflare Pages)
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+/login.html
+  Cache-Control: no-store
+/admin.html
+  Cache-Control: no-store
