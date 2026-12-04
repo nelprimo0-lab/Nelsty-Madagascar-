@@ -6,7 +6,7 @@ Nouvelle version du site PARATA, branchée sur le projet Supabase « Nelsty Proj
 `js/config.js` : numéros MVola / Orange Money / Airtel Money (et titulaire), contacts WhatsApp / email / Facebook.
 
 ## Photos
-- Grande photo d'accueil : déposez une image nommée `hero.jpg` dans `assets/` (sinon fond bleu nuit).
+- Photos du site : `assets/img/` (hero.jpg = accueil, groupe.jpg = bandeau final, les autres = cartes de formation).
 - Photos des formations : Administration → Formations → « Photo de la formation ».
 
 ## Pages

@@ -6,7 +6,8 @@ const initials = (t) => t.split(/\s+/).filter((w) => w.length > 2 || /^[A-Z]/.te
 /* Carte formation, réutilisée sur l'accueil. */
 function courseCard(f, offres) {
   const media = el("div", { class: "course-media" });
-  if (f.image_url) media.appendChild(el("img", { src: f.image_url, alt: "", loading: "lazy" }));
+  const photo = f.image_url || IMAGES_FORMATIONS[f.slug];
+  if (photo) media.appendChild(el("img", { src: photo, alt: "", loading: "lazy" }));
   else media.appendChild(el("div", { class: "course-fallback", "aria-hidden": "true" }, el("span", {}, initials(f.titre))));
 
   const prix = offres.map((o) => o.prix_ariary);

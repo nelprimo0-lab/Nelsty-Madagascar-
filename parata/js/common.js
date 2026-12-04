@@ -38,6 +38,7 @@ function safeUrl(u) {
   const s = String(u || "").trim();
   if (/^(https:\/\/|mailto:|tel:|#|\.?\/?[\w-]+\.html)/i.test(s) && !/^javascript:/i.test(s)) return s;
   if (/^[\w-]+\.html(\?[\w=&%.-]*)?(#[\w-]*)?$/.test(s)) return s;
+  if (/^assets\/[\w\/.-]+\.(jpg|jpeg|png|webp)$/i.test(s)) return s;
   if (/^blob:/.test(s) || /^data:image\//.test(s)) return s;
   return "#";
 }
