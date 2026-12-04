@@ -5,8 +5,8 @@
 /* Numéros de paiement affichés au moment de la commande.
    Laissez numero vide ("") pour masquer un opérateur. */
 const PAIEMENT = {
-  mvola:        { label: "MVola",        numero: "034 19 568 85", titulaire: "Samy RANDRIANTIANA Léonnel" },
-  orange_money: { label: "Orange Money", numero: "032 02 510 83", titulaire: "Samy RANDRIANTIANA Léonnel" },
+  mvola:        { label: "MVola",        numero: "034 19 568 85", titulaire: "RANDRIANTIANA Léonnel" },
+  orange_money: { label: "Orange Money", numero: "032 02 510 83", titulaire: "RANDRIANTIANA Léonnel" },
   airtel_money: { label: "Airtel Money", numero: "", titulaire: "" },
 };
 
