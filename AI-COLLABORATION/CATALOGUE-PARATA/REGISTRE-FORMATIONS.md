@@ -2,17 +2,17 @@
 
 ## État actuel
 
-**PARATA ne dispose pas encore d'un catalogue officiel de formations.** Le catalogue pédagogique doit être construit progressivement à partir des besoins du public cible, des orientations du projet et des propositions validées par le propriétaire.
+**PARATA dispose désormais d'un ensemble de ressources pédagogiques sources**, fourni dans l'archive `Nelsy Madagascar.rar`. L'inventaire des noms de fichiers est consigné dans `INVENTAIRE-SOURCES.md`. Les documents n'ont pas encore tous été analysés : leur contenu, leur niveau de complétude et leur correspondance avec les futures formations PARATA doivent être vérifiés depuis Google Drive par Claude.
 
-Les captures d'écran partagées précédemment montrent des exemples de présentation et de structuration de cours issus d'Université Références. Elles servent uniquement d'inspiration pour comprendre le niveau de détail attendu. Elles ne constituent pas le catalogue de PARATA et ne doivent pas être présentées comme des formations déjà disponibles sur PARATA.
+Les captures d'écran partagées précédemment montrent des exemples de présentation et de structuration de cours issus d'Université Références. Elles servent uniquement d'inspiration et ne constituent pas le catalogue de PARATA. Les ressources Nelsty répertoriées dans `INVENTAIRE-SOURCES.md` sont les documents sources à examiner.
 
-Aucune formation n'est actuellement considérée comme publiée, rédigée, disponible ou certifiée par PARATA sur la seule base de ces captures.
+Aucune formation ne doit être considérée comme publiée, disponible ou certifiée par PARATA avant l'analyse des sources, la conception du parcours, la validation du propriétaire et la livraison des supports.
 
 ## Registre des formations PARATA
 
 | ID | Domaine | Intitulé proposé | Public cible | Plan pédagogique | Gratuit | Basic | Accéléré | Premium | Statut |
 |---|---|---|---|---|---|---|---|---|---|
-| À attribuer | À définir | À proposer | À définir | Non commencé | À concevoir | À concevoir | À concevoir | À concevoir | Catalogue à construire |
+| À attribuer | Selon analyse des sources | À définir après lecture Drive | À définir | À préparer | À concevoir | À concevoir | À concevoir | À concevoir | Sources inventoriées — analyse à faire |
 
 Ajouter une ligne uniquement lorsqu'une idée de formation est proposée et suffisamment définie. Attribuer un identifiant unique après validation du propriétaire.
 
