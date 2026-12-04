@@ -1,46 +1,57 @@
-# Registre central des formations PARATA
+# Registre central du futur catalogue PARATA
 
-Ce registre est la liste centrale. Une formation n'est considérée comme rédigée et livrée qu'après validation du propriétaire et ajout du lien vers ses documents finaux.
+## État actuel
 
-| ID | Domaine | Intitulé | Source disponible | Plan pédagogique | Gratuit | Basic | Accéléré | Premium | Statut | Lien Drive / notes |
-|---|---|---|---|---|---|---|---|---|---|---|
-| PAR-GES-001 | Gestion | Informatique de gestion — L'ordinateur et les données | Captures fournies par le propriétaire | À préparer | À concevoir | À concevoir | À concevoir | À concevoir | À planifier | Source : captures de la page de cours Université Références |
-| PAR-COM-001 | Communication | Techniques de communication | Capture partielle fournie par le propriétaire | À préparer | À concevoir | À concevoir | À concevoir | À concevoir | À planifier | Programme détaillé à récupérer |
+**PARATA ne dispose pas encore d'un catalogue officiel de formations.** Le catalogue pédagogique doit être construit progressivement à partir des besoins du public cible, des orientations du projet et des propositions validées par le propriétaire.
 
-## Informations confirmées par les captures
+Les captures d'écran partagées précédemment montrent des exemples de présentation et de structuration de cours issus d'Université Références. Elles servent uniquement d'inspiration pour comprendre le niveau de détail attendu. Elles ne constituent pas le catalogue de PARATA et ne doivent pas être présentées comme des formations déjà disponibles sur PARATA.
 
-### PAR-GES-001 — Informatique de gestion
-- Intitulé affiché : **Informatique de gestion**
-- Sous-titre : **L'ordinateur et les données**
-- Niveau affiché : Débutant
-- Durée affichée : 30 h
-- Langue affichée : Français
-- Enseignant affiché : Ravaka Jose Fanambinantsoa RAKOTOARISOA
-- Compétences et contenus visibles :
-  - Utiliser un tableur (Excel ou LibreOffice Calc).
-  - Saisir, organiser et mettre en forme des données.
-  - Réaliser des calculs automatisés à l'aide de formules.
-  - Utiliser les fonctions de calcul de base.
-  - Créer des factures automatisées.
-  - Élaborer des tableaux de suivi des ventes.
-  - Identifier les principales fonctionnalités d'un tableur.
-  - Créer et organiser un classeur, des feuilles et des cellules.
-  - Utiliser les opérateurs arithmétiques dans les formules.
-  - Créer et recopier automatiquement des formules.
-  - Utiliser SOMME, MOYENNE, MIN et MAX.
-  - Identifier et corriger les erreurs courantes dans les formules.
-  - Exploiter les résultats pour faciliter la gestion des activités d'une entreprise.
-- Mention affichée : l'attestation est obtenue après les leçons et la réussite du test final; pour les étudiants UR, le cours fait partie du cursus L1 · S1 · mois 1 et compte pour le diplôme UR.
-- **Important :** cette mention décrit la source UR. Elle ne constitue pas une promesse d'équivalence ou de certification PARATA.
+Aucune formation n'est actuellement considérée comme publiée, rédigée, disponible ou certifiée par PARATA sur la seule base de ces captures.
 
-### PAR-COM-001 — Techniques de communication
-- Intitulé visible : **Technique de Communication** / visuel : **Techniques de communication**.
-- Enseignant affiché : Riaka RANDRIANANTOANDRO.
-- Compétence partiellement visible : analyser une situation de communication (émetteur, récepteur, code, canal…).
-- **À compléter :** objectifs, durée, niveau, modules, activités et modalités d'évaluation ne sont pas entièrement visibles dans les captures disponibles.
+## Registre des formations PARATA
+
+| ID | Domaine | Intitulé proposé | Public cible | Plan pédagogique | Gratuit | Basic | Accéléré | Premium | Statut |
+|---|---|---|---|---|---|---|---|---|---|
+| À attribuer | À définir | À proposer | À définir | Non commencé | À concevoir | À concevoir | À concevoir | À concevoir | Catalogue à construire |
+
+Ajouter une ligne uniquement lorsqu'une idée de formation est proposée et suffisamment définie. Attribuer un identifiant unique après validation du propriétaire.
+
+## Principes de construction du catalogue
+
+Chaque formation retenue devra comporter quatre formules :
+- **Gratuit :** découverte, sensibilisation et premières notions.
+- **Basic :** apprentissage des fondamentaux et exercices essentiels.
+- **Accéléré :** parcours plus approfondi, davantage de pratique et projets guidés.
+- **Premium :** parcours complet, projets avancés et accompagnement renforcé.
+
+Le contenu, la durée, les prérequis, les modalités d'accompagnement, les évaluations, les livrables, les attestations et les tarifs doivent être définis pour chaque formule. Ne pas inventer de reconnaissance officielle, d'accréditation ou de certification.
+
+## Informations de référence à conserver
+
+Les captures d'Université Références peuvent inspirer :
+- la présentation d'une fiche de formation ;
+- la formulation des objectifs et compétences ;
+- la structuration en modules ;
+- l'affichage du niveau, de la durée et de la langue ;
+- la présentation des évaluations et attestations.
+
+Elles ne doivent pas être copiées comme contenu PARATA ni attribuées à PARATA. Toute reprise substantielle d'un contenu tiers devra être vérifiée quant aux droits d'utilisation et adaptée avec une création pédagogique originale.
+
+## Cycle de validation
+
+1. ChatGPT propose des domaines et des idées de formations.
+2. Le propriétaire choisit les formations à développer.
+3. ChatGPT prépare un plan pédagogique détaillé et le marque **À valider**.
+4. Le propriétaire valide ou demande des corrections.
+5. Claude rédige les supports à partir du plan validé.
+6. Le contenu est relu, corrigé et approuvé.
+7. Claude livre les documents finalisés dans Google Drive.
+8. Le lien Drive et la version sont inscrits dans ce registre.
 
 ## Statuts autorisés
-- À planifier
+
+- Idée proposée
+- À sélectionner
 - Plan en préparation
 - À valider
 - Validé pour rédaction
@@ -50,5 +61,4 @@ Ce registre est la liste centrale. Une formation n'est considérée comme rédig
 - Approuvé
 - À réviser
 
-## Règle de mise à jour
-À chaque changement, ajouter ou mettre à jour le statut, la date, le responsable et le lien vers le plan ou le document livré. Ne jamais marquer « Livré dans Drive » sans lien vérifiable.
+**Règle :** ne jamais marquer une formation « disponible » ou « livrée » sans preuve vérifiable et validation du propriétaire.
