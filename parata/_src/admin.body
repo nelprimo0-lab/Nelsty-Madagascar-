@@ -1,0 +1,41 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Administration</p>
+      <h1>Tableau de bord</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap" id="adminRoot" hidden>
+      <div class="tabs" role="tablist" id="adminTabs">
+        <button type="button" role="tab" aria-selected="true" data-tab="commandes">Commandes<span class="badge" id="bOrders" hidden></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="messages">Messages<span class="badge" id="bMsgs" hidden></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="formations">Formations</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="publications">Publications</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="temoignages">Témoignages</button>
+      </div>
+      <div data-panel="commandes" class="stack" id="aOrders"></div>
+      <div data-panel="messages" hidden><div class="split" id="aMsgs"></div></div>
+      <div data-panel="formations" class="stack" id="aCourses" hidden></div>
+      <div data-panel="publications" hidden>
+        <div class="panel">
+          <h2 class="panel-title" id="pubFormTitle">Nouvelle publication</h2>
+          <form class="form" id="pubForm" novalidate>
+            <input type="hidden" id="pubId">
+            <div class="field"><label for="pubTitre">Titre</label><input id="pubTitre" required minlength="3" maxlength="140"></div>
+            <div class="field"><label for="pubResume">Résumé <span class="hint">300 caractères maximum, affiché sur les cartes.</span></label><input id="pubResume" maxlength="300"></div>
+            <div class="field"><label for="pubContenu">Texte</label><textarea id="pubContenu" required></textarea></div>
+            <div class="field"><label for="pubImage">Image <span class="hint">Facultatif. JPG ou PNG, 5 Mo maximum.</span></label><input id="pubImage" type="file" accept="image/jpeg,image/png,image/webp"></div>
+            <div class="field"><label for="pubVideo">Lien vidéo <span class="hint">Facultatif, adresse https://</span></label><input id="pubVideo" type="url" maxlength="300"></div>
+            <div class="field"><label class="check"><input id="pubPublie" type="checkbox"> Publier sur le site</label></div>
+            <p id="pubMsg" hidden></p>
+            <div class="row-actions"><button class="btn btn-red" type="submit">Enregistrer</button><button class="btn btn-line" type="button" id="pubReset">Nouvelle publication</button></div>
+          </form>
+        </div>
+        <div class="stack more-row" id="aPubs"></div>
+      </div>
+      <div data-panel="temoignages" class="stack" id="aQuotes" hidden></div>
+    </div>
+    <div class="wrap"><p class="loading" id="adminLoading">Vérification de l'accès…</p></div>
+  </section>
+</main>

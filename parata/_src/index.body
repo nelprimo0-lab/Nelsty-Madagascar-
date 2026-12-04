@@ -1,0 +1,68 @@
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PARATA · Formations en ligne</p>
+      <h1>Apprendre, pratiquer, gagner.</h1>
+      <p>Des formations aux métiers du numérique, pensées pour Madagascar : un support clair, des exercices concrets et un accompagnement pour transformer ce que vous apprenez en revenu.</p>
+      <div class="actions">
+        <a href="#formations" class="btn btn-red" data-arrow>Découvrir nos formations</a>
+        <a href="espace.html" class="btn btn-ghost">Accéder à mon espace</a>
+      </div>
+      <span class="hero-mark" aria-hidden="true">Ar</span>
+    </div>
+  </section>
+
+  <section class="section" id="formations">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Formations</p>
+        <h2>Nos formations</h2>
+        <p>Chaque formation existe en trois niveaux : Basic, Accélérer et Premium. Commencez où vous voulez.</p>
+      </div>
+      <div class="course-grid" id="courses"><p class="loading">Chargement des formations…</p></div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="etapes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2>De l'inscription au téléchargement</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Créez votre compte</h3><p>Un nom, un email et un mot de passe suffisent.</p></li>
+        <li><h3>Choisissez un niveau</h3><p>Basic, Accélérer ou Premium, selon votre objectif et votre budget.</p></li>
+        <li><h3>Payez par mobile money</h3><p>MVola, Orange Money ou Airtel Money, puis envoyez la capture du paiement.</p></li>
+        <li><h3>Téléchargez vos supports</h3><p>Dès que le paiement est validé, vos fichiers apparaissent dans Mon espace.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="actualites" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Actualités</p>
+        <h2>Les dernières nouvelles</h2>
+      </div>
+      <div class="news-grid" id="news"></div>
+      <p class="more-row"><a href="actualites.html" class="link-more" data-arrow>Toutes les actualités</a></p>
+    </div>
+  </section>
+
+  <section class="section section-white" id="temoignages" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Témoignages</p>
+        <h2>Ils ont suivi une formation</h2>
+      </div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Prêt à apprendre un métier du numérique&nbsp;?</h2>
+      <a href="compte.html?mode=inscription" class="btn btn-red" data-arrow>Créer mon compte</a>
+    </div>
+  </section>
+</main>

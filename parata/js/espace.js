@@ -1,0 +1,138 @@
+/* PARATA — Mon espace (élève) */
+renderChrome("");
+
+let me = null;
+
+(async () => {
+  me = await requireUser();
+  if (!me) return;
+
+  const { data: profile } = await sb.from("profiles").select("nom, telephone, email").eq("id", me.id).maybeSingle();
+  $("#hello").textContent = "Bonjour" + (profile && profile.nom ? ", " + profile.nom : "");
+  $("#pf-nom").value = (profile && profile.nom) || "";
+  $("#pf-tel").value = (profile && profile.telephone) || "";
+  $("#pf-email").value = me.email || "";
+
+  initTabs($("#spaceTabs"), (tab) => { if (tab === "messages") openMessages(); });
+  loadCourses();
+  loadOrders();
+  loadMessages();
+})();
+
+/* ---------- Mes formations ---------- */
+async function loadCourses() {
+  const box = $("#myCourses");
+  const [{ data: acces, error }, { data: fichiers }, { data: mesTemoignages }] = await Promise.all([
+    sb.from("acces").select("formation_id, niveau, formations(titre, slug)").eq("user_id", me.id),
+    sb.from("fichiers").select("id, formation_id, titre, storage_path, niveau_min, ordre").order("ordre"),
+    sb.from("temoignages").select("formation_id").eq("user_id", me.id),
+  ]);
+  if (error) { box.replaceChildren(el("p", { class: "alert alert-error" }, errText(error))); return; }
+  if (!acces.length) {
+    box.replaceChildren(el("div", { class: "empty" },
+      el("p", {}, "Vous n'avez pas encore de formation."),
+      el("p", { class: "more-row" }, el("a", { class: "btn btn-red", href: "index.html#formations" }, "Choisir une formation", icon("arrow")))));
+    return;
+  }
+  const done = new Set((mesTemoignages || []).map((t) => t.formation_id));
+  box.replaceChildren(...acces.map((a) => {
+    const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id)
+      .sort((x, y) => NIVEAUX[x.niveau_min].rang - NIVEAUX[y.niveau_min].rang || x.ordre - y.ordre);
+    const next = Object.entries(NIVEAUX).find(([, v]) => v.rang === NIVEAUX[a.niveau].rang + 1);
+    return el("div", { class: "panel" },
+      el("p", { class: "eyebrow" }, "Niveau " + NIVEAUX[a.niveau].label),
+      el("h2", { class: "panel-title" }, a.formations ? a.formations.titre : "Formation"),
+      files.length
+        ? el("ul", { class: "files" }, files.map((f) => el("li", {},
+            el("span", {}, f.titre),
+            el("button", { class: "btn btn-red btn-small", type: "button", onclick: (e) => download(f, e.currentTarget) }, "Télécharger"))))
+        : el("p", { class: "empty" }, "Les supports de cette formation seront bientôt ajoutés."),
+      next && a.formations ? el("p", { class: "more-row" }, el("a", { class: "link-more", href: "formation.html?f=" + encodeURIComponent(a.formations.slug) }, "Passer au niveau " + next[1].label, icon("arrow"))) : null,
+      done.has(a.formation_id) ? null : testimonialForm(a.formation_id));
+  }));
+}
+
+async function download(f, btn) {
+  btn.disabled = true;
+  const name = f.storage_path.split("/").pop().replace(/^\d+-/, "");
+  const { data, error } = await sb.storage.from("formations").createSignedUrl(f.storage_path, 120, { download: name });
+  btn.disabled = false;
+  if (error || !data) { alert("Téléchargement impossible pour le moment. Réessayez ou écrivez-nous."); return; }
+  location.href = data.signedUrl;
+}
+
+function testimonialForm(formationId) {
+  const wrap = el("details", { class: "more-row" }, el("summary", {}, "Donner mon avis sur cette formation"));
+  const msg = el("p", { hidden: true });
+  const auteur = el("input", { type: "text", required: true, maxlength: 40, id: "ta-" + formationId });
+  const texte = el("textarea", { required: true, minlength: 10, maxlength: 600, id: "tt-" + formationId });
+  const form = el("form", { class: "form more-row", novalidate: true },
+    el("div", { class: "field" }, el("label", { for: auteur.id }, "Votre prénom"), auteur),
+    el("div", { class: "field" }, el("label", { for: texte.id }, "Votre avis ", el("span", { class: "hint" }, "Entre 10 et 600 caractères. Il sera relu avant publication.")), texte),
+    msg, el("button", { class: "btn btn-red", type: "submit" }, "Envoyer mon avis"));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const { error } = await sb.from("temoignages").insert({ formation_id: formationId, user_id: me.id, auteur: auteur.value.trim(), texte: texte.value.trim() });
+    if (error) { showAlert(msg, "error", errText(error)); return; }
+    form.replaceChildren(el("p", { class: "alert alert-ok" }, "Merci ! Votre avis sera publié après relecture."));
+  });
+  wrap.appendChild(form);
+  return wrap;
+}
+
+/* ---------- Mes commandes ---------- */
+async function loadOrders() {
+  const box = $("#myOrders");
+  const { data, error } = await sb.from("commandes").select("id, statut, created_at, operateur, formations(titre), offres(niveau, prix_ariary)").eq("user_id", me.id).order("created_at", { ascending: false });
+  if (error) { box.replaceChildren(el("p", { class: "alert alert-error" }, errText(error))); return; }
+  if (!data.length) { box.replaceChildren(el("p", { class: "empty" }, "Aucune commande pour le moment.")); return; }
+  box.replaceChildren(...data.map((c) => el("div", { class: "row" },
+    el("div", {},
+      el("h3", {}, (c.formations ? c.formations.titre : "Formation") + (c.offres ? " · " + NIVEAUX[c.offres.niveau].label : "")),
+      el("p", { class: "meta" }, fmtDate(c.created_at) + (c.offres ? " · " + fmtAr(c.offres.prix_ariary) : "") + " · " + (PAIEMENT[c.operateur] ? PAIEMENT[c.operateur].label : c.operateur))),
+    el("span", { class: "status st-" + c.statut }, STATUTS[c.statut] || c.statut))));
+  if (data.some((c) => c.statut === "refuse")) {
+    box.appendChild(el("p", { class: "alert alert-info" }, "Une commande a été refusée ? Écrivez-nous dans l'onglet Messages pour comprendre pourquoi."));
+  }
+}
+
+/* ---------- Messages ---------- */
+async function loadMessages() {
+  const { data } = await sb.from("messages").select("id, auteur, texte, created_at, lu_par_eleve").eq("user_id", me.id).order("created_at");
+  const list = data || [];
+  const unread = list.filter((m) => m.auteur === "admin" && !m.lu_par_eleve).length;
+  const badge = $("#unread");
+  badge.textContent = unread; badge.hidden = unread === 0;
+  const chat = $("#chat");
+  if (!list.length) chat.replaceChildren(el("p", { class: "meta" }, "Aucun message pour le moment."));
+  else chat.replaceChildren(...list.map((m) => el("div", { class: "bubble " + (m.auteur === "eleve" ? "bubble-me" : "bubble-them") },
+    m.texte, el("small", {}, (m.auteur === "admin" ? "PARATA · " : "") + fmtDateTime(m.created_at)))));
+  chat.scrollTop = chat.scrollHeight;
+}
+async function openMessages() {
+  await sb.rpc("marquer_messages_lus");
+  $("#unread").hidden = true;
+}
+$("#msgForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const t = $("#msgText"), info = $("#msgInfo");
+  info.hidden = true;
+  const texte = t.value.trim();
+  if (!texte) { t.reportValidity(); return; }
+  const { error } = await sb.from("messages").insert({ user_id: me.id, auteur: "eleve", texte: texte.slice(0, 1000), lu_par_admin: false, lu_par_eleve: true });
+  if (error) { showAlert(info, "error", errText(error)); return; }
+  t.value = "";
+  loadMessages();
+});
+
+/* ---------- Profil ---------- */
+$("#profileForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const { error } = await sb.from("profiles").update({
+    nom: $("#pf-nom").value.trim().slice(0, 80),
+    telephone: $("#pf-tel").value.replace(/[^\d+ ]/g, "").slice(0, 20),
+  }).eq("id", me.id);
+  showAlert($("#profileMsg"), error ? "error" : "ok", error ? errText(error) : "Profil enregistré.");
+});
+$("#logoutBtn").addEventListener("click", async () => { await sb.auth.signOut(); location.replace("index.html"); });

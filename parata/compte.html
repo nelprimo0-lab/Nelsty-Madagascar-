@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://uizljulnkszednzxvxjm.supabase.co; media-src 'self' https://uizljulnkszednzxvxjm.supabase.co; connect-src 'self' https://uizljulnkszednzxvxjm.supabase.co wss://uizljulnkszednzxvxjm.supabase.co; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Connexion — PARATA</title>
+<meta name="description" content="Connexion et création de compte PARATA.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17204A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/parata.css">
+<script src="js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="top"></header>
+<main id="contenu">
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="panel">
+        <div class="tabs" role="tablist" id="authTabs">
+          <button type="button" role="tab" id="tab-login" aria-selected="true" aria-controls="loginForm">Connexion</button>
+          <button type="button" role="tab" id="tab-signup" aria-selected="false" aria-controls="signupForm">Créer un compte</button>
+        </div>
+
+        <form class="form" id="loginForm" novalidate>
+          <div class="field"><label for="li-email">Email</label><input id="li-email" name="email" type="email" required autocomplete="username" maxlength="120"></div>
+          <div class="field"><label for="li-pass">Mot de passe</label><input id="li-pass" name="password" type="password" required autocomplete="current-password" maxlength="200"></div>
+          <p id="loginMsg" hidden></p>
+          <button class="btn btn-red" type="submit">Se connecter</button>
+          <button class="text-btn" type="button" id="forgotBtn">Mot de passe oublié ?</button>
+        </form>
+
+        <form class="form" id="signupForm" novalidate hidden>
+          <div class="field"><label for="su-nom">Nom complet</label><input id="su-nom" name="nom" type="text" required autocomplete="name" maxlength="80"></div>
+          <div class="field"><label for="su-email">Email</label><input id="su-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
+          <div class="field"><label for="su-pass">Mot de passe <span class="hint">Au moins 8 caractères, avec des lettres et des chiffres.</span></label><input id="su-pass" name="password" type="password" required autocomplete="new-password" minlength="8" maxlength="200"></div>
+          <p id="signupMsg" hidden></p>
+          <button class="btn btn-red" type="submit">Créer mon compte</button>
+        </form>
+
+        <form class="form" id="resetForm" novalidate hidden>
+          <h1 class="panel-title">Mot de passe oublié</h1>
+          <p>Entrez votre email : vous recevrez un lien pour choisir un nouveau mot de passe.</p>
+          <div class="field"><label for="rs-email">Email</label><input id="rs-email" name="email" type="email" required autocomplete="email" maxlength="120"></div>
+          <p id="resetMsg" hidden></p>
+          <button class="btn btn-red" type="submit">Envoyer le lien</button>
+          <button class="text-btn" type="button" id="backBtn">Retour à la connexion</button>
+        </form>
+
+        <form class="form" id="newPassForm" novalidate hidden>
+          <h1 class="panel-title">Nouveau mot de passe</h1>
+          <div class="field"><label for="np-pass">Nouveau mot de passe <span class="hint">Au moins 8 caractères, avec des lettres et des chiffres.</span></label><input id="np-pass" name="password" type="password" required autocomplete="new-password" minlength="8" maxlength="200"></div>
+          <p id="newPassMsg" hidden></p>
+          <button class="btn btn-red" type="submit">Enregistrer le mot de passe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact"></footer>
+<script src="assets/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/compte.js"></script>
+</body>
+</html>

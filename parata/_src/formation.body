@@ -1,0 +1,15 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Formation</p>
+      <h1 id="fTitle">Formation</h1>
+      <p id="fDesc"></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <p class="lead">Choisissez votre niveau. Chaque niveau inclut les supports des niveaux précédents.</p>
+      <div class="levels" id="levels"><p class="loading">Chargement…</p></div>
+    </div>
+  </section>
+</main>
