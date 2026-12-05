@@ -18,6 +18,7 @@ create or replace function public.niveau_rang(n text)
 returns integer
 language sql
 immutable
+set search_path = pg_catalog
 as $function$
   select case n
     when 'gratuit' then 0
