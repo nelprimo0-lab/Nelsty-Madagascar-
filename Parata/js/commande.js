@@ -12,7 +12,7 @@ const PROOF_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "we
   const summary = $("#summary");
   const rightPanel = $("#orderForm").closest(".panel");
   rightPanel.hidden = true;
-  if (!o || !o.formations || !o.formations.actif) {
+  if (!o || !o.formations || !o.formations.actif || !NIVEAUX[o.niveau]) {
     summary.replaceChildren(el("p", { class: "empty" }, "Cette offre n'existe pas. ", el("a", { href: "index.html#formations" }, "Voir les formations")));
     return;
   }
@@ -22,13 +22,13 @@ const PROOF_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "we
     el("dt", {}, "Niveau"), el("dd", {}, n.label + " : " + n.recoit),
     el("dt", {}, "Prix"), el("dd", {}, o.prix_ariary === 0 ? "Gratuit" : fmtAr(o.prix_ariary)));
 
-  // Déjà un accès suffisant ? Une commande en attente ?
   const [{ data: acces }, { data: pending }] = await Promise.all([
     sb.from("acces").select("niveau").eq("user_id", user.id).eq("formation_id", o.formation_id).maybeSingle(),
     sb.from("commandes").select("id").eq("user_id", user.id).eq("offre_id", o.id).eq("statut", "en_attente").limit(1),
   ]);
   const info = $("#payInfo");
-  if (acces && NIVEAUX[acces.niveau].rang >= n.rang) {
+  const niveauActuel = acces && NIVEAUX[acces.niveau] ? NIVEAUX[acces.niveau].rang : -1;
+  if (niveauActuel >= n.rang) {
     info.replaceChildren(el("p", { class: "alert alert-ok" }, "Vous avez déjà accès à ce niveau. ", el("a", { href: "espace.html" }, "Ouvrir Mon espace")));
     return;
   }
@@ -40,14 +40,20 @@ const PROOF_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "we
   rightPanel.hidden = false;
 
   /* ----- Offre gratuite ----- */
-  if (o.prix_ariary === 0) {
+  if (o.niveau === "gratuit" && o.prix_ariary === 0) {
     $("#freeBox").hidden = false;
     $("#freeBtn").addEventListener("click", async (e) => {
-      e.target.disabled = true;
+      e.currentTarget.disabled = true;
       const { error } = await sb.rpc("obtenir_formation_gratuite", { p_offre_id: o.id });
-      if (error) { showAlert($("#freeMsg"), "error", errText(error)); e.target.disabled = false; return; }
+      if (error) { showAlert($("#freeMsg"), "error", errText(error)); e.currentTarget.disabled = false; return; }
       location.href = "espace.html";
     });
+    return;
+  }
+
+  /* Une offre gratuite mal configurée ne doit jamais ouvrir le parcours de paiement. */
+  if (o.niveau === "gratuit" || o.prix_ariary === 0) {
+    info.replaceChildren(el("p", { class: "alert alert-error" }, "Cette offre gratuite nécessite une vérification. Contactez PARATA."));
     return;
   }
 
@@ -59,8 +65,7 @@ const PROOF_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "we
   info.replaceChildren(
     el("h3", { class: "panel-title" }, "Comment payer"),
     ...(configured.length
-      ? configured.map(([, v]) => el("div", { class: "pay-box" },
-          el("span", {}, v.label), el("br"), el("strong", {}, v.numero), v.titulaire ? el("p", {}, "Au nom de " + v.titulaire) : null))
+      ? configured.map(([, v]) => el("div", { class: "pay-box" }, el("span", {}, v.label), el("br"), el("strong", {}, v.numero), v.titulaire ? el("p", {}, "Au nom de " + v.titulaire) : null))
       : [el("p", { class: "alert alert-info" }, "Le numéro de paiement vous sera communiqué par message. Écrivez-nous depuis Mon espace.")]),
     el("ol", { class: "pay-steps" },
       el("li", {}, "Envoyez " + fmtAr(o.prix_ariary) + " au numéro de votre opérateur."),
