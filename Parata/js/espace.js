@@ -19,6 +19,68 @@ let me = null;
   loadMessages();
 })();
 
+/* Rendu Markdown limité, construit uniquement avec des nœuds DOM et textContent. */
+function markdownInline(text) {
+  const out = [];
+  const parts = String(text || "").split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+  for (const part of parts) {
+    if (part.startsWith("**") && part.endsWith("**")) out.push(el("strong", {}, part.slice(2, -2)));
+    else if (part.startsWith("`") && part.endsWith("`")) out.push(el("code", {}, part.slice(1, -1)));
+    else if (part) out.push(document.createTextNode(part));
+  }
+  return out;
+}
+function renderMarkdown(source) {
+  const root = el("div", { class: "lesson-content" });
+  const lines = String(source || "").replace(/\r/g, "").split("\n");
+  let paragraph = [], list = null, listType = null;
+
+  const flushParagraph = () => {
+    if (!paragraph.length) return;
+    root.appendChild(el("p", {}, ...markdownInline(paragraph.join(" "))));
+    paragraph = [];
+  };
+  const flushList = () => { list = null; listType = null; };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) { flushParagraph(); flushList(); continue; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    if (heading) {
+      flushParagraph(); flushList();
+      const level = heading[1].length + 1;
+      root.appendChild(el("h" + level, {}, ...markdownInline(heading[2])));
+      continue;
+    }
+    const bullet = line.match(/^[-*]\s+(.+)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+    if (bullet || numbered) {
+      flushParagraph();
+      const type = bullet ? "ul" : "ol";
+      if (!list || listType !== type) {
+        flushList();
+        listType = type;
+        list = el(type, {});
+        root.appendChild(list);
+      }
+      list.appendChild(el("li", {}, ...markdownInline((bullet || numbered)[1])));
+      continue;
+    }
+    const quote = line.match(/^>\s?(.+)$/);
+    if (quote) {
+      flushParagraph(); flushList();
+      root.appendChild(el("blockquote", {}, ...markdownInline(quote[1])));
+      continue;
+    }
+    if (/^\|?\s*:?-{3,}/.test(line)) continue;
+    if (line.includes("|") && line.replace(/\|/g, "").trim() === "") continue;
+    flushList();
+    paragraph.push(line.replace(/^\|\s*/, "").replace(/\s*\|$/, "").replace(/\s*\|\s*/g, " · "));
+  }
+  flushParagraph();
+  return root;
+}
+
 /* ---------- Mes formations ---------- */
 async function loadCourses() {
   const box = $("#myCourses");
@@ -34,21 +96,39 @@ async function loadCourses() {
       el("p", { class: "more-row" }, el("a", { class: "btn btn-red", href: "index.html#formations" }, "Choisir une formation", icon("arrow")))));
     return;
   }
+
+  const ids = acces.map((a) => a.formation_id);
+  const { data: lecons, error: lessonError } = await sb.from("lecons_gratuites")
+    .select("formation_id, titre, contenu_markdown")
+    .in("formation_id", ids)
+    .eq("actif", true);
+  const lessonMap = new Map((lecons || []).map((l) => [l.formation_id, l]));
   const done = new Set((mesTemoignages || []).map((t) => t.formation_id));
+
   box.replaceChildren(...acces.map((a) => {
     const niveauAcces = NIVEAUX[a.niveau];
     if (!niveauAcces) return null;
     const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id && NIVEAUX[f.niveau_min])
       .sort((x, y) => NIVEAUX[x.niveau_min].rang - NIVEAUX[y.niveau_min].rang || x.ordre - y.ordre);
     const next = Object.entries(NIVEAUX).find(([, v]) => v.rang === niveauAcces.rang + 1);
+    const lesson = lessonMap.get(a.formation_id);
+    const lessonBox = lesson
+      ? el("details", { class: "free-lesson more-row" },
+          el("summary", {}, "Lire le cours découverte"),
+          el("div", { class: "lesson-panel" }, el("h3", {}, lesson.titre), renderMarkdown(lesson.contenu_markdown)))
+      : (lessonError ? el("p", { class: "alert alert-info more-row" }, "Le cours découverte sera disponible après la mise à jour de la plateforme.") : null);
+
     return el("div", { class: "panel" },
       el("p", { class: "eyebrow" }, "Niveau " + niveauAcces.label),
       el("h2", { class: "panel-title" }, a.formations ? a.formations.titre : "Formation"),
+      lessonBox,
       files.length
-        ? el("ul", { class: "files" }, files.map((f) => el("li", {},
+        ? el("ul", { class: "files more-row" }, files.map((f) => el("li", {},
             el("span", {}, f.titre),
             el("button", { class: "btn btn-red btn-small", type: "button", onclick: (e) => download(f, e.currentTarget) }, "Télécharger"))))
-        : el("p", { class: "empty" }, "Les supports de cette formation seront bientôt ajoutés."),
+        : (a.niveau === "gratuit"
+          ? el("p", { class: "meta more-row" }, "Votre formule gratuite donne accès au cours en texte. Aucun fichier à télécharger.")
+          : el("p", { class: "empty more-row" }, "Les supports de cette formation seront bientôt ajoutés.")),
       next && a.formations ? el("p", { class: "more-row" }, el("a", { class: "link-more", href: "formation.html?f=" + encodeURIComponent(a.formations.slug) }, "Passer au niveau " + next[1].label, icon("arrow"))) : null,
       done.has(a.formation_id) ? null : testimonialForm(a.formation_id));
   }));
