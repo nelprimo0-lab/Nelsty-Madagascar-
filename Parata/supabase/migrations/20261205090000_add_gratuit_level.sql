@@ -2,7 +2,6 @@
 -- Review and apply only after the three free PDFs have been uploaded to the private
 -- Supabase Storage bucket "formations". This migration does not upload files.
 
-begin;
 
 -- Extend the accepted access levels without changing paid-tier prices.
 alter table public.offres drop constraint if exists offres_niveau_check;
@@ -108,4 +107,3 @@ where not exists (
   where fi.formation_id = f.id and fi.storage_path = v.storage_path
 );
 
-commit;
