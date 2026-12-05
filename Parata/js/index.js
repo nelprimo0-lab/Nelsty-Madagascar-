@@ -12,8 +12,9 @@ function courseCard(f, offres) {
 
   const prix = offres.map((o) => o.prix_ariary);
   const min = prix.length ? Math.min(...prix) : f.prix_ariary;
+  const offresConnues = offres.filter((o) => NIVEAUX[o.niveau]);
   const list = el("ul", { class: "dots" },
-    offres.sort((a, b) => NIVEAUX[a.niveau].rang - NIVEAUX[b.niveau].rang)
+    offresConnues.sort((a, b) => NIVEAUX[a.niveau].rang - NIVEAUX[b.niveau].rang)
       .map((o) => el("li", {}, NIVEAUX[o.niveau].label + " : ", el("strong", {}, o.prix_ariary === 0 ? "Gratuit" : fmtAr(o.prix_ariary)))));
 
   const href = "formation.html?f=" + encodeURIComponent(f.slug);
