@@ -1,5 +1,5 @@
-# Vente en ligne — Découverte gratuite
-## Formation : Premiers pas dans la vente en ligne
+# Mega Vente ligne
+## Formation : Mega Vente ligne
 **Nelsty Madagascar · PARATA**
 **APPRENDRE • AGIR • RÉUSSIR**
 
