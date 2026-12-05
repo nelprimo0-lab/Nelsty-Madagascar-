@@ -8,7 +8,7 @@
   </section>
   <section class="section">
     <div class="wrap">
-      <p class="lead">Choisissez votre niveau. Chaque niveau inclut les supports des niveaux précédents.</p>
+      <p class="lead">Commencez gratuitement avec une première leçon et un exercice, puis progressez vers les niveaux Basic, Accélérer et Premium.</p>
       <div class="levels" id="levels"><p class="loading">Chargement…</p></div>
     </div>
   </section>
