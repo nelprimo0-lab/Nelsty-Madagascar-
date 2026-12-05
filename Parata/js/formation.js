@@ -81,7 +81,7 @@ function renderHeroActions(user, slug, p) {
 }
 
 /* ---------- Niveaux (uniquement pour un membre connecté) ---------- */
-async function renderLevels(f, user) {
+async function renderLevels(f, user, slug) {
   const box = $("#levels");
   const [{ data: offres, error }, { data: acces }] = await Promise.all([
     sb.from("offres").select("id, niveau, prix_ariary, description").eq("formation_id", f.id),
@@ -183,7 +183,15 @@ function notFound() {
   }
 
   if (user) {
-    await renderLevels(f, user);
+    try {
+      await renderLevels(f, user, slug);
+    } catch (e) {
+      console.error("Erreur affichage des niveaux :", e);
+      const levels = $("#levels");
+      if (levels) levels.replaceChildren(el("p", { class: "alert alert-error" }, "Impossible de charger les accès pour le moment. Vérifiez votre connexion puis actualisez la page."));
+      const free = $("#freeCourse");
+      if (free && !free.childElementCount) free.replaceChildren(el("p", { class: "alert alert-info" }, "Le cours découverte n'a pas pu être chargé. Actualisez la page pour réessayer."));
+    }
     if (location.hash === "#formules") { $("#formules").hidden = false; $("#formules").scrollIntoView({ block: "start" }); }
   }
 })();
