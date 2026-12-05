@@ -38,7 +38,7 @@ Projet : Nelsty Project (uizljulnkszednzxvxjm), statut ACTIVE_HEALTHY.
 - Aucun changement appliqué à Supabase production.
 - Aucun déploiement Netlify.
 - Aucun merge vers la branche principale.
-- Aucun test de compte authentifié exécuté.
+- Les trois fichiers JavaScript modifiés ont passé un contrôle syntaxique JavaScript ; aucun test navigateur ou test de compte authentifié n'a encore été exécuté.
 - La migration versionnée doit être relue avant application.
 - Le site public n'affichera pas les changements tant qu'ils ne seront pas déployés.
 
