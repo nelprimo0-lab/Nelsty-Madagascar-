@@ -8,7 +8,7 @@ const NIVEAUX_PAYANTS = ["basic", "accelere", "premium"];
 
 /* Retour sécurisé après inscription / connexion : toujours une page locale de ce site. */
 function authLink(mode, slug) {
-  const next = "formation.html?f=" + encodeURIComponent(slug) + "#formules";
+  const next = "formation.html?f=" + encodeURIComponent(slug);
   return "compte.html?" + (mode === "inscription" ? "mode=inscription&" : "") + "next=" + encodeURIComponent(next);
 }
 
@@ -48,11 +48,13 @@ function renderPresentation(f, p, user, slug) {
   }
 
   /* Appel à l'action final */
+  if (user) nodes.push(section(true, sectionHead("Accès gratuit", "Commencez votre apprentissage"), el("div", { id: "freeCourse" })));
+
   const titre = p ? p.titre : (f ? f.titre : "cette formation");
   if (user) {
     nodes.push(el("section", { class: "cta-band" }, el("div", { class: "wrap" },
       el("h2", {}, "Prêt à commencer ?"),
-      el("a", { class: "btn btn-red", href: "#formules" }, "Voir les niveaux", icon("arrow")))));
+      el("button", { class: "btn btn-red", type: "button", onclick: () => { $("#formules").hidden = false; $("#formules").scrollIntoView({ behavior: "smooth", block: "start" }); } }, "Voir les niveaux", icon("arrow")))));
   } else {
     nodes.push(el("section", { class: "cta-band" }, el("div", { class: "wrap" },
       el("h2", {}, "Envie d'aller plus loin en " + titre + " ?"),
@@ -65,6 +67,7 @@ function renderPresentation(f, p, user, slug) {
 
 function renderHeroActions(user, slug, p) {
   const box = $("#heroActions");
+  if (!box) return;
   if (user) {
     box.replaceChildren(el("a", { class: "btn btn-red", href: "#formules" }, "Voir les niveaux", icon("arrow")));
   } else {
@@ -78,7 +81,6 @@ function renderHeroActions(user, slug, p) {
 /* ---------- Niveaux (uniquement pour un membre connecté) ---------- */
 async function renderLevels(f, user) {
   const box = $("#levels");
-  $("#formules").hidden = false;
   const [{ data: offres, error }, { data: acces }] = await Promise.all([
     sb.from("offres").select("id, niveau, prix_ariary, description").eq("formation_id", f.id),
     sb.from("acces").select("niveau").eq("user_id", user.id).eq("formation_id", f.id).maybeSingle(),
@@ -166,6 +168,6 @@ function notFound() {
 
   if (user) {
     await renderLevels(f, user);
-    if (location.hash === "#formules") $("#formules").scrollIntoView({ block: "start" });
+    if (location.hash === "#formules") { $("#formules").hidden = false; $("#formules").scrollIntoView({ block: "start" }); }
   }
 })();
