@@ -97,13 +97,27 @@ async function renderLevels(f, user) {
   const freeOffer = (offres || []).find((o) => o.niveau === "gratuit" && Number(o.prix_ariary) === 0);
   if (freeOffer) {
     const has = current >= NIVEAUX.gratuit.rang;
+    const freeButton = has
+      ? el("a", { class: "btn btn-line", href: "espace.html?cours=" + encodeURIComponent(slug) + "#formations" }, "Lire mon cours découverte", icon("arrow"))
+      : el("button", { class: "btn btn-line", type: "button", onclick: async (e) => {
+          const btn = e.currentTarget;
+          btn.disabled = true;
+          btn.textContent = "Ouverture du cours…";
+          const { error: claimError } = await sb.rpc("obtenir_formation_gratuite", { p_offre_id: freeOffer.id });
+          if (claimError) {
+            btn.disabled = false;
+            btn.textContent = "Accéder au cours découverte";
+            showAlert($("#freeCourse"), "error", errText(claimError));
+            return;
+          }
+          location.href = "espace.html?cours=" + encodeURIComponent(slug) + "#formations";
+        } }, "Accéder au cours découverte", icon("arrow"));
     $("#freeCourse").replaceChildren(el("div", { class: "panel free-panel" },
       el("div", {},
         el("p", { class: "eyebrow" }, "Cours découverte"),
         el("h3", {}, "Commencez gratuitement"),
         el("p", {}, "Une introduction, une première leçon et un exercice pratique, à lire directement en ligne. Aucun fichier à télécharger.")),
-      el("a", { class: "btn btn-line", href: has ? "espace.html#formations" : "commande.html?o=" + encodeURIComponent(freeOffer.id) },
-        has ? "Lire mon cours découverte" : "Accéder au cours découverte", icon("arrow"))));
+      freeButton));
   }
 
   if (incomplete) {
