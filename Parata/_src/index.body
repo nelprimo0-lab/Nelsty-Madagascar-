@@ -17,7 +17,7 @@
       <div class="section-head">
         <p class="eyebrow">Formations</p>
         <h2>Nos formations</h2>
-        <p>Chaque formation existe en trois niveaux : Basic, Accélérer et Premium. Commencez où vous voulez.</p>
+        <p>Découvrez gratuitement chaque formation avec une introduction, un premier cours et un exercice pratique, puis poursuivez avec Basic, Accélérer ou Premium.</p>
       </div>
       <div class="course-grid" id="courses"><p class="loading">Chargement des formations…</p></div>
     </div>
@@ -31,9 +31,9 @@
       </div>
       <ol class="steps">
         <li><h3>Créez votre compte</h3><p>Un nom, un email et un mot de passe suffisent.</p></li>
-        <li><h3>Choisissez un niveau</h3><p>Basic, Accélérer ou Premium, selon votre objectif et votre budget.</p></li>
-        <li><h3>Payez par mobile money</h3><p>MVola, Orange Money ou Airtel Money, puis envoyez la capture du paiement.</p></li>
-        <li><h3>Téléchargez vos supports</h3><p>Dès que le paiement est validé, vos fichiers apparaissent dans Mon espace.</p></li>
+        <li><h3>Choisissez votre formule</h3><p>Commencez gratuitement ou choisissez le niveau payant adapté à votre objectif.</p></li>
+        <li><h3>Inscrivez-vous</h3><p>La formule gratuite s'active sans paiement. Pour une formule payante, suivez les étapes de règlement.</p></li>
+        <li><h3>Apprenez dans Mon espace</h3><p>Retrouvez uniquement les supports correspondant au niveau qui vous a été accordé.</p></li>
       </ol>
     </div>
   </section>
