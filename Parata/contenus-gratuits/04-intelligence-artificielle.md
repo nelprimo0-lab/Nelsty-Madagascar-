@@ -1,5 +1,5 @@
-# IA — Découverte gratuite
-## Formation : Premiers pas avec l'intelligence artificielle
+# IA apprentissage
+## Formation : IA apprentissage
 **Nelsty Madagascar · PARATA**
 
 > Ce parcours d'initiation présente les notions essentielles et une première mise en pratique. Il ne remplace pas la formation professionnelle complète « IA APPRENTISSAGE ».
