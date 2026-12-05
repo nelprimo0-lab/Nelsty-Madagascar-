@@ -16,6 +16,16 @@ const PROOF_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "we
     summary.replaceChildren(el("p", { class: "empty" }, "Cette offre n'existe pas. ", el("a", { href: "index.html#formations" }, "Voir les formations")));
     return;
   }
+  if (o.niveau === "gratuit" && Number(o.prix_ariary) === 0) {
+    const { error: claimError } = await sb.rpc("obtenir_formation_gratuite", { p_offre_id: o.id });
+    if (claimError) {
+      summary.replaceChildren(el("p", { class: "alert alert-error" }, errText(claimError)));
+      return;
+    }
+    location.replace("espace.html?cours=" + encodeURIComponent(o.formations.slug) + "#formations");
+    return;
+  }
+
   const n = NIVEAUX[o.niveau];
   summary.replaceChildren(
     el("dt", {}, "Formation"), el("dd", {}, o.formations.titre),
