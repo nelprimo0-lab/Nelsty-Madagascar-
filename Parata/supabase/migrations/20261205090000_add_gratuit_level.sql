@@ -29,6 +29,11 @@ as $function$
   end
 $function$;
 
+-- Cette fonction est appelée par les policies de fichiers/Storage côté utilisateur connecté.
+-- Ne pas laisser PUBLIC/anon l'exécuter directement via l'API RPC.
+revoke all on function public.niveau_rang(text) from public, anon;
+grant execute on function public.niveau_rang(text) to authenticated, service_role;
+
 -- Contenus textuels servis uniquement aux étudiants ayant un accès à la formation.
 create table if not exists public.lecons_gratuites (
   formation_id uuid primary key references public.formations(id) on delete cascade,
