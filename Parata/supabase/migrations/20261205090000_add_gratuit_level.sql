@@ -128,6 +128,24 @@ on conflict (formation_id, niveau) do update
 set prix_ariary = 0,
     description = excluded.description;
 
+-- Tarifs communs des trois parcours payants, selon la grille validée.
+update public.offres o
+set prix_ariary = case o.niveau
+      when 'basic' then 15000
+      when 'accelere' then 35000
+      when 'premium' then 60000
+    end,
+    description = case o.niveau
+      when 'basic' then 'Accès aux supports du niveau Basic.'
+      when 'accelere' then 'Accès aux supports Basic et Accéléré.'
+      when 'premium' then 'Tous les supports de formation. Sans accompagnement individuel.'
+    end
+from public.formations f
+where o.formation_id = f.id
+  and f.actif = true
+  and f.slug in ('marketing-digital', 'gestion-page-facebook', 'community-management')
+  and o.niveau in ('basic', 'accelere', 'premium');
+
 -- Les contenus sont stockés en texte Markdown dans Postgres, jamais dans Storage.
 insert into public.lecons_gratuites (formation_id, titre, contenu_markdown, actif)
 select f.id, v.titre, v.contenu, true
