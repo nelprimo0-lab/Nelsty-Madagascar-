@@ -108,12 +108,12 @@ async function loadCourses() {
   box.replaceChildren(...acces.map((a) => {
     const niveauAcces = NIVEAUX[a.niveau];
     if (!niveauAcces) return null;
-    const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id && NIVEAUX[f.niveau_min])
+    const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id && NIVEAUX[f.niveau_min] && NIVEAUX[f.niveau_min].rang <= niveauAcces.rang)
       .sort((x, y) => NIVEAUX[x.niveau_min].rang - NIVEAUX[y.niveau_min].rang || x.ordre - y.ordre);
     const next = Object.entries(NIVEAUX).find(([, v]) => v.rang === niveauAcces.rang + 1);
     const lesson = lessonMap.get(a.formation_id);
     const lessonBox = lesson
-      ? el("details", { class: "free-lesson more-row" },
+      ? el("details", { class: "free-lesson more-row", id: "lesson-" + (a.formations ? a.formations.slug : a.formation_id), open: param("cours") === (a.formations ? a.formations.slug : "") },
           el("summary", {}, "Lire le cours découverte"),
           el("div", { class: "lesson-panel" }, el("h3", {}, lesson.titre), renderMarkdown(lesson.contenu_markdown)))
       : (lessonError ? el("p", { class: "alert alert-info more-row" }, "Le cours découverte sera disponible après la mise à jour de la plateforme.") : null);
@@ -132,6 +132,8 @@ async function loadCourses() {
       next && a.formations ? el("p", { class: "more-row" }, el("a", { class: "link-more", href: "formation.html?f=" + encodeURIComponent(a.formations.slug) + "#formules" }, "Passer au niveau " + next[1].label, icon("arrow"))) : null,
       done.has(a.formation_id) ? null : testimonialForm(a.formation_id));
   }));
+  const targetSlug = param("cours");
+  if (targetSlug) requestAnimationFrame(() => { const target = document.getElementById("lesson-" + targetSlug); if (target) { target.open = true; target.scrollIntoView({ behavior: "smooth", block: "center" }); } });
 }
 
 async function download(f, btn) {
