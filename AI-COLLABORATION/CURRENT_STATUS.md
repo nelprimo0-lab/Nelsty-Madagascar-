@@ -42,19 +42,18 @@ Projet : Nelsty Project (uizljulnkszednzxvxjm), statut ACTIVE_HEALTHY.
 
 ## État de sécurité / limites
 - Aucune modification n'a été appliquée à la base Supabase de production.
-- Aucun PDF n'a encore été téléversé dans le bucket privé formations.
+- Trois PDF de découverte ont été générés et sont prêts à être téléversés dans le bucket privé formations (les fichiers sont fournis séparément dans la conversation).
 - Aucun enregistrement n'a été ajouté à public.fichiers.
 - Aucun test d'accès réel n'a été exécuté avec des comptes gratuits ou payants.
 - La migration SQL doit être relue et validée avant application.
 - Les supports payants ne doivent jamais être rendus publics ni remplacés.
 
 ## Prochaines étapes
-1. Finaliser et convertir les trois contenus gratuits en PDF.
-2. Téléverser les PDF dans le bucket privé formations.
-3. Ajouter les lignes public.fichiers correspondantes avec niveau_min = gratuit.
-4. Faire relire la migration SQL et le code frontend.
-5. Appliquer la migration uniquement après autorisation explicite.
-6. Tester les comptes gratuit, Basic et Premium, puis demander une validation avant fusion et déploiement.
+1. Téléverser les trois PDF dans le bucket privé formations aux chemins indiqués dans la migration SQL.
+2. Faire relire la migration SQL et le code frontend.
+3. Appliquer la migration uniquement après autorisation explicite.
+4. Vérifier les trois lignes public.fichiers et les offres gratuites créées.
+5. Tester les comptes gratuit, Basic et Premium, puis demander une validation avant fusion et déploiement.
 
 ## Règle
 Ne pas fusionner, déployer ni modifier la production sans accord explicite du propriétaire.
