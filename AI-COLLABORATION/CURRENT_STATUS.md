@@ -52,3 +52,24 @@ Projet : Nelsty Project (uizljulnkszednzxvxjm), statut ACTIVE_HEALTHY.
 
 ## Règle impérative
 Ne pas appliquer de migration en production, fusionner ou déployer sans autorisation explicite du propriétaire.
+
+
+## Nouvelle décision commerciale — parcours de conviction (04/12/2026)
+
+Le visiteur doit découvrir la valeur de la matière avant de voir les tarifs.
+
+Parcours validé :
+1. Accueil public : cartes des formations actives, sans prix ni formules.
+2. Page publique de chaque matière : introduction, besoins/problèmes traités, compétences visées, objectifs, aperçu du programme et exemple concret.
+3. CTA d'inscription/connexion avec conservation du slug de la formation.
+4. Après authentification seulement : affichage des trois formules et tarifs communs Basic 15 000 Ar, Accéléré 35 000 Ar, Premium 60 000 Ar.
+5. Cours découverte gratuit textuel après authentification ; aucun fichier gratuit.
+6. Premium : tous les supports, sans accompagnement individuel.
+
+Document de mission Claude créé :
+- `AI-COLLABORATION/CLAUDE_MISSION_PARCOURS_CONVICTION_ET_MISE_EN_LIGNE.md`
+- Lancer dans Claude avec `/collaboration` et demander de lire ce document en priorité.
+
+## Autorisations de production — inchangées
+
+Le nouveau document prépare Claude à finaliser et tester le parcours, mais ne constitue pas une autorisation technique de migration, merge ou déploiement. Ces opérations restent soumises à une confirmation explicite après présentation des résultats de test. Jusqu'à cette confirmation : aucune migration Supabase production, aucun merge et aucun déploiement Netlify.
