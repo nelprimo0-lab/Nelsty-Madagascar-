@@ -117,6 +117,17 @@ $function$;
 revoke all on function public.obtenir_formation_gratuite(uuid) from public, anon;
 grant execute on function public.obtenir_formation_gratuite(uuid) to authenticated;
 
+-- Parcours de conviction : les tarifs ne sont lisibles qu'après connexion.
+-- Remplace la lecture publique (anon) des offres par une lecture réservée aux comptes connectés.
+-- La gestion admin ("offres: gestion admin") est inchangée.
+drop policy if exists "offres: lecture publique" on public.offres;
+drop policy if exists "offres: lecture membres" on public.offres;
+create policy "offres: lecture membres"
+on public.offres
+for select
+to authenticated
+using (true);
+
 -- Offres gratuites pour les trois formations prévues, sans toucher aux offres payantes.
 insert into public.offres (formation_id, niveau, prix_ariary, description)
 select f.id, 'gratuit', 0,

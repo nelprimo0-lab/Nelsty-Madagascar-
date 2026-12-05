@@ -129,7 +129,7 @@ async function loadCourses() {
         : (a.niveau === "gratuit"
           ? el("p", { class: "meta more-row" }, "Votre formule gratuite donne accès au cours en texte. Aucun fichier à télécharger.")
           : el("p", { class: "empty more-row" }, "Les supports de cette formation seront bientôt ajoutés.")),
-      next && a.formations ? el("p", { class: "more-row" }, el("a", { class: "link-more", href: "formation.html?f=" + encodeURIComponent(a.formations.slug) }, "Passer au niveau " + next[1].label, icon("arrow"))) : null,
+      next && a.formations ? el("p", { class: "more-row" }, el("a", { class: "link-more", href: "formation.html?f=" + encodeURIComponent(a.formations.slug) + "#formules" }, "Passer au niveau " + next[1].label, icon("arrow"))) : null,
       done.has(a.formation_id) ? null : testimonialForm(a.formation_id));
   }));
 }

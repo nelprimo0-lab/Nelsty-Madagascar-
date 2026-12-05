@@ -3,41 +3,32 @@ renderChrome("formations");
 
 const initials = (t) => t.split(/\s+/).filter((w) => w.length > 2 || /^[A-Z]/.test(w)).map((w) => w[0].toUpperCase()).slice(0, 2).join("");
 
-/* Carte formation, réutilisée sur l'accueil. */
-function courseCard(f, offres) {
+/* Carte formation publique : bénéfice et compétences, sans prix ni formule. */
+function courseCard(f) {
+  const p = (typeof PRESENTATIONS !== "undefined" && PRESENTATIONS[f.slug]) || null;
   const media = el("div", { class: "course-media" });
   const photo = f.image_url || IMAGES_FORMATIONS[f.slug];
   if (photo) media.appendChild(el("img", { src: photo, alt: "", loading: "lazy" }));
   else media.appendChild(el("div", { class: "course-fallback", "aria-hidden": "true" }, el("span", {}, initials(f.titre))));
 
-  const prix = offres.map((o) => o.prix_ariary);
-  const min = prix.length ? Math.min(...prix) : f.prix_ariary;
-  const offresConnues = offres.filter((o) => NIVEAUX[o.niveau]);
-  const list = el("ul", { class: "dots" },
-    offresConnues.sort((a, b) => NIVEAUX[a.niveau].rang - NIVEAUX[b.niveau].rang)
-      .map((o) => el("li", {}, NIVEAUX[o.niveau].label + " : ", el("strong", {}, o.prix_ariary === 0 ? "Gratuit" : fmtAr(o.prix_ariary)))));
-
+  const desc = p ? p.resume : (f.description && !/^à compléter$/i.test(f.description.trim()) ? f.description : null);
   const href = "formation.html?f=" + encodeURIComponent(f.slug);
   return el("article", { class: "course" },
     el("a", { href, tabindex: "-1", "aria-hidden": "true" }, media),
     el("div", { class: "course-body" },
       el("p", { class: "eyebrow" }, "Métier du numérique"),
       el("h3", {}, f.titre),
-      el("span", {}, el("span", { class: "pill" }, min === 0 ? "Gratuit" : "À partir de " + fmtAr(min))),
-      f.description && !/^à compléter$/i.test(f.description.trim()) ? el("p", { class: "course-desc" }, f.description) : null,
-      list,
+      desc ? el("p", { class: "course-desc" }, desc) : null,
+      p ? el("ul", { class: "course-skills", "aria-label": "Compétences visées" }, p.competencesCourtes.map((c) => el("li", {}, c))) : null,
       el("a", { href, class: "link-more" }, "Découvrir la formation", icon("arrow"))));
 }
 
 (async () => {
   const box = $("#courses");
-  const [{ data: formations, error }, { data: offres }] = await Promise.all([
-    sb.from("formations").select("id, slug, titre, description, prix_ariary, image_url").eq("actif", true).order("created_at"),
-    sb.from("offres").select("formation_id, niveau, prix_ariary"),
-  ]);
+  const { data: formations, error } = await sb.from("formations").select("slug, titre, description, image_url").eq("actif", true).order("created_at");
   if (error) { box.replaceChildren(el("p", { class: "alert alert-error" }, errText(error))); return; }
   if (!formations.length) { box.replaceChildren(el("p", { class: "empty" }, "Les formations arrivent bientôt.")); return; }
-  box.replaceChildren(...formations.map((f) => courseCard(f, (offres || []).filter((o) => o.formation_id === f.id))));
+  box.replaceChildren(...formations.map(courseCard));
 })();
 
 (async () => {

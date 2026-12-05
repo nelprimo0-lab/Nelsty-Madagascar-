@@ -73,3 +73,10 @@ Document de mission Claude créé :
 ## Autorisations de production — inchangées
 
 Le nouveau document prépare Claude à finaliser et tester le parcours, mais ne constitue pas une autorisation technique de migration, merge ou déploiement. Ces opérations restent soumises à une confirmation explicite après présentation des résultats de test. Jusqu'à cette confirmation : aucune migration Supabase production, aucun merge et aucun déploiement Netlify.
+
+## Mise à jour Claude — 05/12/2026 : parcours de conviction terminé sur la branche
+- Parcours de conviction implémenté et testé : accueil et pages de présentation publiques sans tarif ; niveaux et prix uniquement après connexion ; retour vers la formation choisie après inscription, confirmation email ou connexion ; `next` limité à une liste blanche de pages locales.
+- Migration complétée : la lecture des `offres` est réservée aux comptes connectés (policy `offres: lecture membres`).
+- Tests : migration et sécurité sur une réplique PostgreSQL locale (tous conformes) ; 59/59 tests navigateur Playwright avec une API simulée. Détails dans `RAPPORT_CLAUDE_PARCOURS_CONVICTION.md` et `tests/`.
+- **Production inchangée :** migration non appliquée, aucune fusion, aucun déploiement. En attente de la confirmation explicite du propriétaire.
+- Ordre impératif : migration Supabase, puis fusion dans `parata-nouveau` (branche publiée par Netlify `parata1`), puis vérification en ligne.
