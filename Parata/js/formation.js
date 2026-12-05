@@ -17,8 +17,10 @@ renderChrome("formations");
   const { data: offres } = await sb.from("offres").select("id, niveau, prix_ariary, description").eq("formation_id", f.id);
   if (!offres || !offres.length) { box.replaceChildren(el("p", { class: "empty" }, "Les niveaux de cette formation seront bientôt disponibles.")); return; }
 
-  offres.sort((a, b) => NIVEAUX[a.niveau].rang - NIVEAUX[b.niveau].rang);
-  box.replaceChildren(...offres.map((o) => {
+  const offresConnues = offres.filter((o) => NIVEAUX[o.niveau]);
+  offresConnues.sort((a, b) => NIVEAUX[a.niveau].rang - NIVEAUX[b.niveau].rang);
+  if (!offresConnues.length) { box.replaceChildren(el("p", { class: "empty" }, "Les offres de cette formation seront bientôt disponibles.")); return; }
+  box.replaceChildren(...offresConnues.map((o) => {
     const n = NIVEAUX[o.niveau];
     return el("div", { class: "level" + (o.niveau === "premium" ? " level-best" : "") },
       el("p", { class: "eyebrow" }, o.niveau === "premium" ? "Le plus complet" : "Niveau"),
@@ -27,7 +29,7 @@ renderChrome("formations");
       el("ul", { class: "dots" },
         el("li", {}, n.recoit),
         o.description ? el("li", {}, o.description) : null,
-        el("li", {}, "Accès dans Mon espace dès la validation du paiement")),
-      el("a", { class: "btn btn-red", href: "commande.html?o=" + encodeURIComponent(o.id) }, "Choisir " + n.label, icon("arrow")));
+        el("li", {}, o.niveau === "gratuit" ? "Accès immédiat après inscription, sans paiement" : "Accès dans Mon espace dès la validation du paiement")),
+      el("a", { class: "btn btn-red", href: "commande.html?o=" + encodeURIComponent(o.id) }, o.niveau === "gratuit" ? "Commencer gratuitement" : "Choisir " + n.label, icon("arrow")));
   }));
 })();
