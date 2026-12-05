@@ -10,8 +10,7 @@ alter table public.acces drop constraint if exists acces_niveau_check;
 alter table public.acces add constraint acces_niveau_check
   check (niveau = any (array['gratuit'::text, 'basic'::text, 'accelere'::text, 'premium'::text]));
 
-create unique index if not exists offres_formation_niveau_uidx
-  on public.offres (formation_id, niveau);
+-- La contrainte unique existante offres_formation_id_niveau_key suffit pour l'UPSERT.
 
 -- Les fichiers téléchargeables restent payants : la contrainte fichiers_niveau_min_check
 -- et les 12 enregistrements existants ne sont pas modifiés.
