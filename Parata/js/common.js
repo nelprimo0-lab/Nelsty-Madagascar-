@@ -7,7 +7,7 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, 
 });
 
 const NIVEAUX = {
-  gratuit:  { label: "Gratuit",   rang: 0, recoit: "Une introduction, un premier cours PDF et un exercice pratique" },
+  gratuit:  { label: "Gratuit",   rang: 0, recoit: "Une introduction, une leçon textuelle et un exercice pratique" },
   basic:    { label: "Basic",     rang: 1, recoit: "Le support Basic en PDF" },
   accelere: { label: "Accélérer", rang: 2, recoit: "Les supports Basic et Accélérer" },
   premium:  { label: "Premium",   rang: 3, recoit: "Tous les supports, du Basic au Premium" },
