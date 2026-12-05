@@ -69,7 +69,9 @@ function renderHeroActions(user, slug, p) {
   const box = $("#heroActions");
   if (!box) return;
   if (user) {
-    box.replaceChildren(el("a", { class: "btn btn-red", href: "#formules" }, "Voir les niveaux", icon("arrow")));
+    box.replaceChildren();
+    box.hidden = true;
+    return;
   } else {
     box.replaceChildren(
       el("a", { class: "btn btn-red", href: authLink("inscription", slug) }, p ? p.cta : "Créer mon compte pour continuer", icon("arrow")),
