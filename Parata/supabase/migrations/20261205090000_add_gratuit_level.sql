@@ -94,4 +94,18 @@ from public.formations f
 where f.actif = true
 on conflict (formation_id, niveau) do nothing;
 
+-- Register the discovery PDFs after they have been uploaded to the private bucket.
+insert into public.fichiers (formation_id, titre, storage_path, niveau_min, ordre)
+select f.id, v.titre, v.storage_path, 'gratuit', 0
+from (values
+  ('marketing-digital', 'Découverte gratuite — Marketing digital', 'marketing-digital/gratuit/01-marketing-digital.pdf'),
+  ('gestion-page-facebook', 'Découverte gratuite — Gestion de page Facebook', 'gestion-page-facebook/gratuit/02-gestion-page-facebook.pdf'),
+  ('community-management', 'Découverte gratuite — Community Management', 'community-management/gratuit/03-community-management.pdf')
+) as v(slug, titre, storage_path)
+join public.formations f on f.slug = v.slug and f.actif = true
+where not exists (
+  select 1 from public.fichiers fi
+  where fi.formation_id = f.id and fi.storage_path = v.storage_path
+);
+
 commit;
