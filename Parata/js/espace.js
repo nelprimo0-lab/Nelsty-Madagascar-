@@ -36,11 +36,13 @@ async function loadCourses() {
   }
   const done = new Set((mesTemoignages || []).map((t) => t.formation_id));
   box.replaceChildren(...acces.map((a) => {
-    const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id)
+    const niveauAcces = NIVEAUX[a.niveau];
+    if (!niveauAcces) return null;
+    const files = (fichiers || []).filter((f) => f.formation_id === a.formation_id && NIVEAUX[f.niveau_min])
       .sort((x, y) => NIVEAUX[x.niveau_min].rang - NIVEAUX[y.niveau_min].rang || x.ordre - y.ordre);
-    const next = Object.entries(NIVEAUX).find(([, v]) => v.rang === NIVEAUX[a.niveau].rang + 1);
+    const next = Object.entries(NIVEAUX).find(([, v]) => v.rang === niveauAcces.rang + 1);
     return el("div", { class: "panel" },
-      el("p", { class: "eyebrow" }, "Niveau " + NIVEAUX[a.niveau].label),
+      el("p", { class: "eyebrow" }, "Niveau " + niveauAcces.label),
       el("h2", { class: "panel-title" }, a.formations ? a.formations.titre : "Formation"),
       files.length
         ? el("ul", { class: "files" }, files.map((f) => el("li", {},
@@ -89,7 +91,7 @@ async function loadOrders() {
   if (!data.length) { box.replaceChildren(el("p", { class: "empty" }, "Aucune commande pour le moment.")); return; }
   box.replaceChildren(...data.map((c) => el("div", { class: "row" },
     el("div", {},
-      el("h3", {}, (c.formations ? c.formations.titre : "Formation") + (c.offres ? " · " + NIVEAUX[c.offres.niveau].label : "")),
+      el("h3", {}, (c.formations ? c.formations.titre : "Formation") + (c.offres && NIVEAUX[c.offres.niveau] ? " · " + NIVEAUX[c.offres.niveau].label : "")),
       el("p", { class: "meta" }, fmtDate(c.created_at) + (c.offres ? " · " + fmtAr(c.offres.prix_ariary) : "") + " · " + (PAIEMENT[c.operateur] ? PAIEMENT[c.operateur].label : c.operateur))),
     el("span", { class: "status st-" + c.statut }, STATUTS[c.statut] || c.statut))));
   if (data.some((c) => c.statut === "refuse")) {
