@@ -4,56 +4,51 @@
 - Dépôt : nelprimo0-lab/Nelsty-Madagascar-
 - Branche de référence de coordination : ai-collaboration-setup
 - Branche de travail isolée : feature/formule-gratuite-parata
-- Branche de production : aucune modification effectuée.
+- Production : aucune modification effectuée.
 
-## Tâche en cours
-Créer une formule GRATUITE de découverte pour les trois formations actives : Marketing digital, Gestion de page Facebook et Community Management.
+## Décision fonctionnelle validée
+La formule GRATUITE est exclusivement textuelle :
+- aucun PDF, Word ou fichier à télécharger ;
+- le contenu est lu directement dans l'espace étudiant ;
+- une introduction, une leçon, un exemple pratique et un exercice pour chacune des trois formations ;
+- les ressources téléchargeables restent réservées aux niveaux payants.
 
-## Décision du propriétaire
-Option A validée : introduction + premier cours + exercice pratique pour chaque formation.
+Formations concernées : Marketing digital, Gestion de page Facebook et Community Management.
 
-## Vérifications effectuées
-### GitHub
-- Instructions de collaboration consultées.
-- Pages et scripts principaux consultés : accueil, détail formation, espace élève, commande, administration et configuration.
-- Les fichiers de supports sont référencés depuis la table Supabase public.fichiers.
-
-### Supabase — lecture seule
+## État Supabase vérifié en lecture seule
 Projet : Nelsty Project (uizljulnkszednzxvxjm), statut ACTIVE_HEALTHY.
-- Formations actives : marketing-digital, gestion-page-facebook, community-management.
-- Formation graphisme-design présente mais inactive : exclue de cette tâche.
-- Les trois formations actives ont chacune les niveaux basic, accelere et premium.
-- 12 fichiers payants enregistrés dans le bucket privé formations.
-- Les tables offres, fichiers et acces limitent actuellement les niveaux à basic, accelere, premium.
-- La fonction niveau_rang et les policies RLS du catalogue de fichiers et du bucket Storage contrôlent les accès.
-- La fonction obtenir_formation_gratuite accepte actuellement n'importe quelle offre à prix nul ; elle devra être durcie pour n'accepter que le niveau gratuit.
+- Les trois formations ci-dessus sont actives.
+- Graphisme-design est inactive et exclue.
+- 12 fichiers existants dans le bucket privé formations.
+- Les contraintes offres et acces acceptent actuellement basic, accelere, premium.
+- La table fichiers reste limitée aux niveaux payants.
+- La fonction niveau_rang existante classe les niveaux inconnus à 0 ; elle doit être durcie pour retourner -1 aux niveaux inconnus et 0 uniquement pour gratuit.
+- La RPC obtenir_formation_gratuite accepte actuellement tout niveau à prix nul ; elle doit être restreinte à niveau='gratuit' et prix_ariary=0.
+- Les politiques RLS de fichiers et Storage contrôlent les accès aux fichiers payants.
 
-## Travaux effectués sur feature/formule-gratuite-parata
-- Création des trois contenus pédagogiques gratuits originaux :
-  - Parata/contenus-gratuits/01-marketing-digital.md
-  - Parata/contenus-gratuits/02-gestion-page-facebook.md
-  - Parata/contenus-gratuits/03-community-management.md
-- Ajout du niveau gratuit (rang 0) à la configuration frontend.
-- Adaptation de l'affichage des offres et des parcours de l'élève.
-- Mise à jour des textes d'accueil et de présentation des niveaux.
-- Préparation d'une migration SQL versionnée :
-  Parata/supabase/migrations/20261205090000_add_gratuit_level.sql
-- La migration étend les contraintes CHECK, met à jour le classement des niveaux, sécurise la RPC, et ajoute une offre gratuite à chaque formation active.
+## Travaux préparés sur cette branche
+- Trois sources pédagogiques Markdown originales dans Parata/contenus-gratuits/.
+- Frontend : niveau gratuit, présentation des offres et espace étudiant.
+- Nouvelle architecture prévue : table public.lecons_gratuites, avec RLS pour authentifiés ayant un accès à la formation.
+- Les contenus gratuits seront stockés en texte Markdown dans Postgres et rendus avec des nœuds DOM sûrs.
+- Aucun contenu gratuit dans public.fichiers ni dans le bucket formations.
+- Les fichiers payants et leurs politiques Storage restent séparés.
 
-## État de sécurité / limites
-- Aucune modification n'a été appliquée à la base Supabase de production.
-- Trois PDF de découverte ont été générés et sont prêts à être téléversés dans le bucket privé formations (les fichiers sont fournis séparément dans la conversation).
-- Aucun enregistrement n'a été ajouté à public.fichiers.
-- Aucun test d'accès réel n'a été exécuté avec des comptes gratuits ou payants.
-- La migration SQL doit être relue et validée avant application.
-- Les supports payants ne doivent jamais être rendus publics ni remplacés.
+## Limites
+- Aucun changement appliqué à Supabase production.
+- Aucun déploiement Netlify.
+- Aucun merge vers la branche principale.
+- Aucun test de compte authentifié exécuté.
+- La migration versionnée doit être relue avant application.
+- Le site public n'affichera pas les changements tant qu'ils ne seront pas déployés.
 
-## Prochaines étapes
-1. Téléverser les trois PDF dans le bucket privé formations aux chemins indiqués dans la migration SQL.
-2. Faire relire la migration SQL et le code frontend.
-3. Appliquer la migration uniquement après autorisation explicite.
-4. Vérifier les trois lignes public.fichiers et les offres gratuites créées.
-5. Tester les comptes gratuit, Basic et Premium, puis demander une validation avant fusion et déploiement.
+## Étapes restantes
+1. Relire les fichiers modifiés et la migration SQL.
+2. Appliquer la migration uniquement après accord explicite.
+3. Vérifier les trois offres gratuites et les trois lignes de leçons.
+4. Tester un compte gratuit, Basic et Premium.
+5. Valider le parcours mobile.
+6. Obtenir l'autorisation avant merge et déploiement.
 
-## Règle
-Ne pas fusionner, déployer ni modifier la production sans accord explicite du propriétaire.
+## Règle impérative
+Ne pas appliquer de migration en production, fusionner ou déployer sans autorisation explicite du propriétaire.
