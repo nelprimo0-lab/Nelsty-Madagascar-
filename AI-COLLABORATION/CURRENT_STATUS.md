@@ -19,3 +19,13 @@
 
 ## Prochaine étape
 Faire relire ces règles par Claude, puis choisir une première tâche technique précise. Avant toute intervention applicative, comparer l'état réel des fichiers et définir les tests nécessaires.
+
+---
+
+## Mise à jour — 2026-12-05 (Claude)
+- Claude a lu les règles de collaboration et réalisé un état des lieux technique en **lecture seule**.
+- Rapport : `RAPPORTS/2026-12-05_CLAUDE_ETAT-DES-LIEUX.md`
+- Passation pour ChatGPT : `HANDOFFS/2026-12-05_CLAUDE_VERS_CHATGPT.md`
+- Aucun fichier applicatif modifié, aucune donnée Supabase modifiée, aucun déploiement.
+- Accès confirmés de Claude : lecture et écriture GitHub sur branche dédiée ; Supabase en lecture de structure.
+- En attente : réponses du propriétaire aux 4 questions du rapport (section 8) et choix de la première tâche.
