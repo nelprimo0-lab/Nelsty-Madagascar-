@@ -1,0 +1,67 @@
+<main id="contenu">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">PARATA · Formations en ligne</p>
+      <h1>Apprendre, pratiquer, gagner.</h1>
+      <p>Des formations aux métiers du numérique, pensées pour Madagascar : des explications claires, des exemples locaux et des exercices concrets pour apprendre un métier pas à pas.</p>
+      <div class="actions">
+        <a href="#formations" class="btn btn-red" data-arrow>Découvrir nos formations</a>
+        <a href="espace.html" class="btn btn-ghost">Accéder à mon espace</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formations">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Formations</p>
+        <h2>Nos formations</h2>
+        <p>Choisissez la matière qui vous intéresse et découvrez ce qu'elle peut vous apporter : objectifs, compétences, programme et exemple concret.</p>
+      </div>
+      <div class="course-grid" id="courses"><p class="loading">Chargement des formations…</p></div>
+    </div>
+  </section>
+
+  <section class="section section-white" id="etapes">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Comment ça marche</p>
+        <h2>De la découverte à l'apprentissage</h2>
+      </div>
+      <ol class="steps">
+        <li><h3>Découvrez une formation</h3><p>Lisez sa présentation : à quoi elle sert, ce que vous apprendrez et pour qui elle est faite.</p></li>
+        <li><h3>Créez votre compte</h3><p>Un nom, un email et un mot de passe suffisent. Vous revenez ensuite directement à la formation choisie.</p></li>
+        <li><h3>Choisissez votre parcours</h3><p>Une fois connecté, commencez par le cours découverte ou choisissez le parcours adapté à votre objectif.</p></li>
+        <li><h3>Apprenez dans Mon espace</h3><p>Lisez vos cours et retrouvez les supports correspondant à votre parcours.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="actualites" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Actualités</p>
+        <h2>Les dernières nouvelles</h2>
+      </div>
+      <div class="news-grid" id="news"></div>
+      <p class="more-row"><a href="actualites.html" class="link-more" data-arrow>Toutes les actualités</a></p>
+    </div>
+  </section>
+
+  <section class="section section-white" id="temoignages" hidden>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Témoignages</p>
+        <h2>Ils ont suivi une formation</h2>
+      </div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <h2>Prêt à apprendre un métier du numérique&nbsp;?</h2>
+      <a href="compte.html?mode=inscription" class="btn btn-red" data-arrow>Créer mon compte</a>
+    </div>
+  </section>
+</main>

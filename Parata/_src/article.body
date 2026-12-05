@@ -1,0 +1,13 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow" id="aDate">Actualité</p>
+      <h1 id="aTitle">Actualité</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><article class="article" id="article"><p class="loading">Chargement…</p></article>
+      <p class="more-row"><a href="actualites.html" class="link-more" data-arrow>Toutes les actualités</a></p>
+    </div>
+  </section>
+</main>

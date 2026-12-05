@@ -1,0 +1,21 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Formation</p>
+      <h1 id="fTitle">Formation</h1>
+      <p id="fDesc"></p>
+      <div class="actions" id="heroActions" hidden></div>
+    </div>
+  </section>
+  <section class="section" id="formules" hidden aria-labelledby="formulesTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Votre parcours</p>
+        <h2 id="formulesTitle">Choisissez votre niveau</h2>
+      </div>
+      <div id="freeCourse"></div>
+      <div class="levels" id="levels"><p class="loading">Chargement…</p></div>
+    </div>
+  </section>
+  <div id="presentation"><section class="section"><div class="wrap"><p class="loading">Chargement…</p></div></section></div>
+</main>
