@@ -13,8 +13,9 @@ function courseCard(f) {
 
   const desc = p ? p.resume : (f.description && !/^à compléter$/i.test(f.description.trim()) ? f.description : null);
   const href = "formation.html?f=" + encodeURIComponent(f.slug);
-  return el("article", { class: "course" },
-    el("a", { href, tabindex: "-1", "aria-hidden": "true" }, media),
+  media.appendChild(el("span", { class: "course-free-badge" }, "Gratuit"));
+  return el("article", { class: "course course-feature" },
+    el("a", { class: "course-cover", href }, media),
     el("div", { class: "course-body" },
       el("p", { class: "eyebrow" }, "Métier du numérique"),
       el("h3", {}, f.titre),
