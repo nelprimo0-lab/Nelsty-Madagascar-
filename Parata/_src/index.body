@@ -11,6 +11,26 @@
     </div>
   </section>
 
+
+  <section class="section section-white" id="univers-parata">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">L'écosystème PARATA</p>
+        <h2>Une plateforme, six univers.</h2>
+        <p>Découvrez les différents espaces PARATA. Commencez par apprendre, puis développez vos projets, vos activités et vos opportunités au sein d'un même écosystème.</p>
+      </div>
+      <div class="univers-grid univers-grid-home">
+        <article class="univers-card is-soon"><span class="univers-status">Bientôt disponible</span><h3>PARATA BUSINESS</h3><p>Entrepreneuriat, gestion d'entreprise, marketing, comptabilité et développement des activités.</p><a class="btn btn-line" href="univers.html#business">Découvrir cet univers</a></article>
+        <article class="univers-card univers-card-featured"><span class="univers-status">Disponible maintenant</span><h3>PARATA LEARNING</h3><p>Formations gratuites et parcours structurés pour développer vos compétences numériques et apprendre à votre rythme.</p><a class="btn btn-red" href="#formations">Découvrir les formations</a></article>
+        <article class="univers-card is-soon"><span class="univers-status">Bientôt disponible</span><h3>PARATA MARKET</h3><p>Un espace pour présenter, acheter et vendre des produits physiques et numériques.</p><a class="btn btn-line" href="univers.html#market">Découvrir cet univers</a></article>
+        <article class="univers-card is-soon"><span class="univers-status">Bientôt disponible</span><h3>PARATA COMMUNITY</h3><p>Un espace d'échanges, d'entraide, de discussions et de collaboration entre les membres.</p><a class="btn btn-line" href="univers.html#community">Découvrir cet univers</a></article>
+        <article class="univers-card is-soon"><span class="univers-status">Bientôt disponible</span><h3>PARATA SERVICES</h3><p>Des prestations numériques : assistance virtuelle, création graphique, rédaction et accompagnement.</p><a class="btn btn-line" href="univers.html#services">Découvrir cet univers</a></article>
+        <article class="univers-card is-soon"><span class="univers-status">Bientôt disponible</span><h3>PARATA INNOVATION</h3><p>Technologie, projets innovants, expérimentation et solutions adaptées aux besoins locaux.</p><a class="btn btn-line" href="univers.html#innovation">Découvrir cet univers</a></article>
+      </div>
+      <p class="univers-more"><a class="link-more" href="univers.html">Voir la présentation de tous les univers</a></p>
+    </div>
+  </section>
+
   <section class="section" id="formations">
     <div class="wrap">
       <div class="section-head">
