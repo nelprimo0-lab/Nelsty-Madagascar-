@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob: https://uizljulnkszednzxvxjm.supabase.co; media-src 'self' https://uizljulnkszednzxvxjm.supabase.co; connect-src 'self' https://uizljulnkszednzxvxjm.supabase.co wss://uizljulnkszednzxvxjm.supabase.co; frame-src 'none'; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Commande — PARATA</title>
+<meta name="description" content="Finaliser une commande PARATA.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#17204A">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/parata.css">
+<script src="js/theme-init.js"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header id="top"></header>
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Commande</p>
+      <h1>Finaliser ma commande</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div class="panel">
+        <h2 class="panel-title">Votre choix</h2>
+        <dl class="summary" id="summary"><p class="loading">Chargement…</p></dl>
+        <div id="payInfo"></div>
+      </div>
+      <div class="panel">
+        <form class="form" id="orderForm" novalidate hidden>
+          <fieldset class="field bare">
+            <legend class="legend">Opérateur utilisé</legend>
+            <div class="choice" id="operators"></div>
+          </fieldset>
+          <div class="field">
+            <label for="tel">Numéro qui a payé <span class="hint">Exemple : 034 12 345 67</span></label>
+            <input id="tel" name="tel" type="tel" inputmode="tel" required maxlength="20" pattern="[0-9 +]{9,20}" autocomplete="tel">
+          </div>
+          <div class="field">
+            <label for="ref">Référence de la transaction <span class="hint">Elle figure dans le SMS de confirmation.</span></label>
+            <input id="ref" name="ref" type="text" required maxlength="60">
+          </div>
+          <div class="field">
+            <label for="proof">Capture du paiement <span class="hint">Image JPG ou PNG, 5 Mo maximum.</span></label>
+            <input id="proof" name="proof" type="file" accept="image/jpeg,image/png,image/webp" required>
+          </div>
+          <p id="orderMsg" hidden></p>
+          <button class="btn btn-red" type="submit" id="orderBtn">Envoyer ma commande</button>
+        </form>
+        <div id="freeBox" hidden>
+          <p class="lead">Ce niveau est gratuit : vous y avez accès immédiatement.</p>
+          <p id="freeMsg" hidden></p>
+          <button class="btn btn-red" type="button" id="freeBtn">Obtenir la formation</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="contact"></footer>
+<script src="assets/vendor/supabase-2.120.0.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/commande.js"></script>
+</body>
+</html>

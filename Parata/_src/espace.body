@@ -1,0 +1,42 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Mon espace</p>
+      <h1 id="hello">Bonjour</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="tabs" role="tablist" id="spaceTabs">
+        <button type="button" role="tab" aria-selected="true" data-tab="formations">Mes formations</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="commandes">Mes commandes</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="messages">Messages<span class="badge" id="unread" hidden></span></button>
+        <button type="button" role="tab" aria-selected="false" data-tab="profil">Mon profil</button>
+      </div>
+
+      <div data-panel="formations" class="stack" id="myCourses"><p class="loading">Chargement…</p></div>
+      <div data-panel="commandes" class="stack" id="myOrders" hidden></div>
+      <div data-panel="messages" id="messages" hidden>
+        <p class="lead">Une question sur une formation ou un paiement ? Écrivez-nous ici.</p>
+        <div class="chat" id="chat" aria-live="polite"></div>
+        <form class="form" id="msgForm" novalidate>
+          <div class="field"><label for="msgText">Votre message</label><textarea id="msgText" required maxlength="1000"></textarea></div>
+          <p id="msgInfo" hidden></p>
+          <button class="btn btn-red" type="submit">Envoyer</button>
+        </form>
+      </div>
+      <div data-panel="profil" hidden>
+        <div class="panel narrow-left">
+          <form class="form" id="profileForm" novalidate>
+            <div class="field"><label for="pf-nom">Nom complet</label><input id="pf-nom" type="text" maxlength="80" autocomplete="name"></div>
+            <div class="field"><label for="pf-tel">Téléphone</label><input id="pf-tel" type="tel" maxlength="20" autocomplete="tel"></div>
+            <div class="field"><label for="pf-email">Email</label><input id="pf-email" type="email" disabled></div>
+            <p id="profileMsg" hidden></p>
+            <button class="btn btn-red" type="submit">Enregistrer</button>
+          </form>
+          <p class="more-row"><button class="btn btn-line" type="button" id="logoutBtn">Se déconnecter</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,12 @@
+<main id="contenu">
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Actualités</p>
+      <h1>Actualités</h1>
+      <p>Conseils, nouvelles formations et vie de PARATA.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap"><div class="news-grid" id="news"><p class="loading">Chargement…</p></div></div>
+  </section>
+</main>
