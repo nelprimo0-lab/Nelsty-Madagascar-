@@ -1,5 +1,5 @@
 /* PARATA — accueil */
-renderChrome("formations");
+renderChrome("learning");
 
 const initials = (t) => t.split(/\s+/).filter((w) => w.length > 2 || /^[A-Z]/.test(w)).map((w) => w[0].toUpperCase()).slice(0, 2).join("");
 

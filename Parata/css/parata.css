@@ -357,3 +357,19 @@ fieldset.bare{ border:0; padding:0; margin:0; min-width:0; }
 .course-feature .course-body{padding:clamp(24px,4vw,38px);gap:14px}
 .course-feature .course-body h3{font-family:var(--sans);font-size:clamp(1.45rem,3vw,2rem);letter-spacing:0}
 @media(max-width:560px){.course-grid{grid-template-columns:1fr;gap:22px}.course-free-badge{top:14px;left:14px;padding:7px 17px}}
+
+
+/* -------- Univers PARATA -------- */
+.nav{gap:clamp(9px,1.15vw,16px)}
+.nav a{font-size:.72rem;letter-spacing:.07em}
+.univers-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.univers-card{position:relative;display:flex;flex-direction:column;gap:14px;min-height:250px;padding:28px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--red);box-shadow:var(--shadow)}
+.univers-card h2{font-size:1.7rem}
+.univers-card p{color:var(--muted)}
+.univers-card .univers-status{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--ok-bg);color:var(--ok);font-size:.82rem;font-weight:700}
+.univers-card.is-soon{border-top-color:var(--line)}
+.univers-card.is-soon .univers-status{background:var(--wait-bg);color:var(--wait)}
+.univers-card .btn{align-self:flex-start;margin-top:auto}
+@media(max-width:1120px){.nav{gap:0}.nav a{font-size:.95rem;letter-spacing:.02em}}
+@media(max-width:800px){.univers-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.univers-grid{grid-template-columns:1fr}.univers-card{min-height:210px}}
