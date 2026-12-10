@@ -2,7 +2,7 @@
 renderChrome("");
 
 /* N'autorise qu'un retour vers une page connue de ce site (pas de redirection externe). */
-const PAGES_RETOUR = ["index.html", "formation.html", "commande.html", "espace.html", "actualites.html", "article.html"];
+const PAGES_RETOUR = ["index.html", "formation.html", "commande.html", "espace.html", "actualites.html", "article.html", "community.html"];
 function safeNext(n) {
   const s = String(n || "");
   const m = s.match(/^([a-z]+\.html)(\?[\w=&%.-]*)?(#[\w-]*)?$/);
