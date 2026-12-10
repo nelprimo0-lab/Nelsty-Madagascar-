@@ -137,7 +137,7 @@ function renderChrome(active) {
       link("/univers.html#business", "Business", "business"),
       link("/index.html#formations", "Learning", "learning"),
       link("/univers.html#market", "Market", "market"),
-      link("/univers.html#community", "Community", "community"),
+      link("/community.html", "Community", "community"),
       link("/univers.html#services", "Services", "services"),
       link("/univers.html#innovation", "Innovation", "innovation"),
       link("/compte.html", "Mon compte", "compte"),
