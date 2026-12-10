@@ -9,6 +9,7 @@ P = {
  "actualites": ("Actualités — PARATA", "Actualités et conseils de PARATA.", False),
  "article": ("Actualité — PARATA", "Actualité PARATA.", False),
  "univers": ("Les univers — PARATA", "Découvrez les différents espaces de la plateforme PARATA.", False),
+ "community": ("PARATA COMMUNITY — Espace des membres", "Échangez, partagez vos connaissances et collaborez avec les membres de PARATA.", True),
 }
 # Scripts supplémentaires chargés avant le script de la page.
 EXTRA = {"index": ["presentations"], "formation": ["presentations"]}
