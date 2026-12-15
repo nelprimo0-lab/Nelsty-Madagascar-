@@ -57,7 +57,7 @@
             <p id="extCareerMsg" hidden></p><button class="btn btn-red" type="submit">Publier l’offre externe</button>
           </form>
         </section>
-        <div data-panel="career" class="stack" id="aCareer"></div>
+        <div class="stack" id="aCareer"></div>
       </div>
     </div>
     <div class="wrap"><p class="loading" id="adminLoading">Vérification de l'accès…</p></div>
