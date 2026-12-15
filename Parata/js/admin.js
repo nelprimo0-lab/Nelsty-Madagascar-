@@ -17,7 +17,7 @@ let profilesById = {};
   const { data: profiles } = await sb.from("profiles").select("id, nom, email, telephone");
   (profiles || []).forEach((p) => { profilesById[p.id] = p; });
   initTabs($("#adminTabs"));
-  loadOrders(); loadConversations(); loadCourses(); loadPubs(); loadQuotes();
+  loadOrders(); loadConversations(); loadCourses(); loadPubs(); loadQuotes(); loadCareerModeration();
 })();
 
 const who = (id) => { const p = profilesById[id]; return p ? (p.nom || p.email || "Élève") : "Élève"; };
@@ -266,4 +266,31 @@ async function loadQuotes() {
         const { error } = await sb.from("temoignages").delete().eq("id", t.id);
         if (error) alert(errText(error)); else loadQuotes();
       } }, "Supprimer")))));
+}
+
+/* ================= PARATA CAREER moderation ================= */
+async function loadCareerModeration(){
+ const box=$("#aCareer");
+ const {data,error}=await sb.from("career_jobs").select("id,owner_id,company_name,title,contract_type,work_mode,location,description,created_at,status").order("created_at",{ascending:false}).limit(200);
+ if(error){box.replaceChildren(el("p",{class:"alert alert-error"},errText(error)));return;}
+ const pending=(data||[]).filter(j=>j.status==="pending");
+ setBadge("#bCareer",pending.length);
+ if(!data?.length){box.replaceChildren(el("p",{class:"empty"},"Aucune offre reçue."));return;}
+ box.replaceChildren(...data.map(j=>{
+  const status=el("span",{class:"career-status career-status-"+j.status},j.status==="pending"?"En attente":j.status==="published"?"Publiée":j.status==="rejected"?"Refusée":"Clôturée");
+  const actions=el("div",{class:"row-actions"});
+  if(j.status==="pending"){
+   actions.append(el("button",{class:"btn btn-red btn-small",type:"button",onclick:()=>moderateCareerJob(j,"published")},"Approuver et publier"));
+   actions.append(el("button",{class:"btn btn-line btn-small",type:"button",onclick:()=>moderateCareerJob(j,"rejected")},"Refuser"));
+  }else if(j.status==="published"){
+   actions.append(el("button",{class:"btn btn-line btn-small",type:"button",onclick:()=>moderateCareerJob(j,"closed")},"Clôturer"));
+  }
+  return el("article",{class:"panel"},el("div",{class:"career-job-top"},el("h3",{},j.title),status),el("p",{class:"meta"},j.company_name+" · "+(j.location||"Lieu non précisé")+" · "+fmtDate(j.created_at)),el("p",{},j.description),el("p",{class:"meta"},"Type : "+j.contract_type+" · Mode : "+j.work_mode),actions);
+ }));
+}
+async function moderateCareerJob(job,status){
+ const label=status==="published"?"Publier cette offre ?":status==="rejected"?"Refuser cette offre ?":"Clôturer cette offre ?";
+ if(!confirm(label))return;
+ const {error}=await sb.from("career_jobs").update({status}).eq("id",job.id);
+ if(error){alert(errText(error));return;}loadCareerModeration();
 }
