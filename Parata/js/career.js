@@ -37,6 +37,8 @@ async function loadProfile(){
  q("#careerAuth").hidden=true;q("#careerProfileForm").hidden=false;
  if(data){const f=q("#careerProfileForm");for(const key of ["profile_type","display_name","phone","location","headline","bio","skills","organization_name","website"])if(f.elements[key])f.elements[key].value=data[key]||"";}
  updateRecruiterForm();
+ q("#tableau-carriere").hidden=false;
+ await loadCareerDashboard();
 }
 function updateRecruiterForm(){
  const role=q("#careerType").value;
@@ -57,3 +59,35 @@ q("#careerJobForm").addEventListener("submit",async e=>{
 });
 ["#careerSearch","#careerTypeFilter","#careerModeFilter"].forEach(s=>q(s).addEventListener("input",renderJobs));
 (async()=>{try{await loadJobs();me=await currentUser();if(me){await loadProfile();}else{q("#careerRecruiterHint").textContent="Connectez-vous et complétez votre profil pour publier une offre ou postuler.";}}catch(e){q("#careerJobs").replaceChildren(el("p",{class:"alert alert-error"},errText(e)));}})();
+const APP_STATUS={pending:"En attente",reviewing:"En cours d’examen",shortlisted:"Présélectionné(e)",rejected:"Non retenu(e)",accepted:"Accepté(e)"};
+async function loadCareerDashboard(){
+ const mineBox=q("#myCareerJobs"), receivedBox=q("#receivedApplications"), appliedBox=q("#myApplications");
+ const {data:owned,error:ownedError}=await sb.from("career_jobs").select("id,title,status,created_at").eq("owner_id",me.id).order("created_at",{ascending:false});
+ if(ownedError)throw ownedError;
+ mineBox.replaceChildren();
+ if(!owned?.length)mineBox.append(el("p",{class:"muted"},"Vous n’avez pas encore publié d’offre."));
+ else owned.forEach(j=>mineBox.append(el("div",{class:"career-dash-item"},el("strong",{},j.title),el("span",{class:"career-status career-status-"+j.status},j.status==="pending"?"En attente de validation":j.status==="published"?"Publiée":j.status==="closed"?"Clôturée":"Refusée"),el("small",{class:"muted"},fmtDate(j.created_at)))));
+ if(owned?.length){
+  const ids=owned.map(j=>j.id);
+  const {data:apps,error}=await sb.from("career_applications").select("id,job_id,candidate_id,cover_letter,status,created_at").in("job_id",ids).order("created_at",{ascending:false});
+  if(error)throw error;
+  const candidateIds=[...new Set((apps||[]).map(a=>a.candidate_id))];
+  let people=[];
+  if(candidateIds.length){const pr=await sb.from("career_profiles").select("user_id,display_name,phone,location,headline,skills,bio").in("user_id",candidateIds);if(pr.error)throw pr.error;people=pr.data||[];}
+  const byId=Object.fromEntries(people.map(p=>[p.user_id,p]));
+  receivedBox.replaceChildren();
+  if(!apps?.length)receivedBox.append(el("p",{class:"muted"},"Aucune candidature reçue pour le moment."));
+  else apps.forEach(a=>{
+   const p=byId[a.candidate_id]||{}, job=owned.find(j=>j.id===a.job_id);
+   const status=el("select",{class:"career-status-select","aria-label":"Statut de la candidature"},Object.entries(APP_STATUS).map(([k,v])=>el("option",{value:k,selected:a.status===k},v)));
+   const save=el("button",{class:"btn btn-line btn-small",type:"button"},"Mettre à jour");
+   save.addEventListener("click",async()=>{save.disabled=true;const {error}=await sb.from("career_applications").update({status:status.value}).eq("id",a.id);save.disabled=false;if(error){alert(errText(error));return;}save.textContent="Enregistré";});
+   receivedBox.append(el("div",{class:"career-dash-item"},el("strong",{},p.display_name||"Candidat"),el("span",{class:"muted"},(job?.title||"Offre")+" · "+fmtDate(a.created_at)),p.headline?el("p",{},p.headline):null,p.location?el("small",{class:"muted"},p.location):null,p.skills?el("p",{},"Compétences : "+p.skills):null,p.phone?el("p",{},"Téléphone : "+p.phone):null,a.cover_letter?el("p",{},"Message : "+a.cover_letter):null,status,save));
+  });
+ }else receivedBox.replaceChildren(el("p",{class:"muted"},"Publiez une offre pour recevoir des candidatures."));
+ const {data:mineApps,error:mineError}=await sb.from("career_applications").select("id,job_id,status,created_at,career_jobs(title,company_name)").eq("candidate_id",me.id).order("created_at",{ascending:false});
+ if(mineError)throw mineError;
+ appliedBox.replaceChildren();
+ if(!mineApps?.length)appliedBox.append(el("p",{class:"muted"},"Vous n’avez pas encore envoyé de candidature."));
+ else mineApps.forEach(a=>appliedBox.append(el("div",{class:"career-dash-item"},el("strong",{},a.career_jobs?.title||"Offre"),el("span",{class:"muted"},a.career_jobs?.company_name||""),el("span",{class:"career-status"},APP_STATUS[a.status]||a.status),el("small",{class:"muted"},fmtDate(a.created_at)))));
+}
