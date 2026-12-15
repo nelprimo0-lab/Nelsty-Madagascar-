@@ -10,6 +10,7 @@ P = {
  "article": ("Actualité — PARATA", "Actualité PARATA.", False),
  "univers": ("Les univers — PARATA", "Découvrez les différents espaces de la plateforme PARATA.", False),
  "community": ("PARATA COMMUNITY — Espace des membres", "Échangez, partagez vos connaissances et collaborez avec les membres de PARATA.", True),
+ "career": ("PARATA CAREER — Emploi et opportunités", "Consultez des offres d’emploi, de stage et de missions freelance à Madagascar. Candidatez ou publiez une offre de recrutement.", False),
 }
 # Scripts supplémentaires chargés avant le script de la page.
 EXTRA = {"index": ["presentations"], "formation": ["presentations"]}
