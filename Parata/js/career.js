@@ -9,8 +9,14 @@ function jobCard(j){
  card.append(el("h3",{},j.title),el("p",{class:"career-company"},j.company_name),el("p",{class:"career-location"},(j.location||"Madagascar")+" · "+(j.salary_text||"Rémunération à préciser")),el("p",{class:"career-description"},j.description));
  if(j.requirements)card.append(el("p",{class:"career-requirements"},el("strong",{},"Profil recherché : "),j.requirements));
  card.append(el("p",{class:"muted"}, "Publié le "+fmtDate(j.created_at)));
- const btn=el("button",{class:"btn btn-red btn-small",type:"button"},"Postuler");
- btn.addEventListener("click",()=>applyTo(j));card.append(btn);return card;
+ if(j.application_mode==="external" && j.application_url){
+  card.append(el("span",{class:"career-external-note"},"Candidature sur un site externe · PARATA ne reçoit pas les dossiers."));
+  card.append(el("a",{class:"btn btn-red btn-small",href:j.application_url,target:"_blank",rel:"noopener noreferrer"},"Postuler sur le site partenaire"));
+ }else{
+  const btn=el("button",{class:"btn btn-red btn-small",type:"button"},"Postuler sur PARATA");
+  btn.addEventListener("click",()=>applyTo(j));card.append(btn);
+ }
+ return card;
 }
 function renderJobs(){
  const box=q("#careerJobs"),term=q("#careerSearch").value.trim().toLowerCase(),type=q("#careerTypeFilter").value,mode=q("#careerModeFilter").value;
@@ -20,7 +26,7 @@ function renderJobs(){
  filtered.forEach(j=>box.append(jobCard(j)));
 }
 async function loadJobs(){
- const {data,error}=await sb.from("career_jobs").select("id,owner_id,company_name,title,contract_type,work_mode,location,description,requirements,salary_text,created_at").eq("status","published").or("expires_at.is.null,expires_at.gte."+new Date().toISOString().slice(0,10)).order("created_at",{ascending:false}).limit(60);
+ const {data,error}=await sb.from("career_jobs").select("id,owner_id,company_name,title,contract_type,work_mode,location,description,requirements,salary_text,application_mode,application_url,created_at").eq("status","published").or("expires_at.is.null,expires_at.gte."+new Date().toISOString().slice(0,10)).order("created_at",{ascending:false}).limit(60);
  if(error)throw error;jobs=data||[];renderJobs();
 }
 async function applyTo(job){
