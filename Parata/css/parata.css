@@ -406,3 +406,29 @@ fieldset.bare{ border:0; padding:0; margin:0; min-width:0; }
 .career-audiences{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}
 .career-audiences>div{padding:16px;background:var(--surface);border:1px solid var(--line)}.career-audiences h4{font-size:1.02rem;margin-bottom:6px;color:var(--heading)}.career-note{font-size:.9rem;border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:560px){.career-preview{padding:18px}.career-audiences{grid-template-columns:1fr}}
+
+/* -------- PARATA CAREER -------- */
+.career-intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-bottom:48px}
+.career-intro-grid .panel{border-top:4px solid var(--red)}
+.career-intro-grid p:not(.eyebrow){color:var(--muted)}
+.career-profile{margin-bottom:54px}
+.career-profile .section-head{margin-bottom:28px}
+.career-publish{padding-top:20px}
+.career-publish .section-head{margin-bottom:28px}
+.career-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:24px}
+.career-filters input,.career-filters select{width:100%;min-height:50px;padding:10px 14px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
+.career-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.career-job{padding:26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.career-job-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.career-tag{display:inline-flex;padding:5px 11px;background:var(--wait-bg);color:var(--wait);font-size:.8rem;font-weight:700;border-radius:30px}
+.career-job h3{font-size:1.55rem;overflow-wrap:anywhere}
+.career-company{font-weight:700;color:var(--heading)}
+.career-location,.career-description,.career-requirements{color:var(--muted);overflow-wrap:anywhere}
+.career-description{white-space:pre-wrap}
+.career-job .btn{align-self:flex-start;margin-top:auto}
+.career-empty{text-align:center;grid-column:1/-1;padding:38px}
+.career-empty h3{font-size:1.5rem;margin-bottom:10px}
+.career-empty p{color:var(--muted)}
+.career-note{margin-top:40px;border-left:4px solid var(--red)}
+.career-note p{color:var(--muted);margin-top:10px}
+@media(max-width:760px){.career-intro-grid,.career-jobs{grid-template-columns:1fr}.career-filters{grid-template-columns:1fr}}
