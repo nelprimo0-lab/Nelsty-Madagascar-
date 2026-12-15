@@ -135,6 +135,7 @@ function renderChrome(active) {
     const nav = el("nav", { class: "nav", id: "nav", "aria-label": "Navigation principale" },
       link("/index.html", "Accueil", "accueil"),
       link("/univers.html#business", "Business", "business"),
+      link("/career.html", "Career", "career"),
       link("/index.html#formations", "Learning", "learning"),
       link("/univers.html#market", "Market", "market"),
       link("/community.html", "Community", "community"),
