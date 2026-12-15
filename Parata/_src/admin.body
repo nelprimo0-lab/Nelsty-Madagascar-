@@ -12,7 +12,7 @@
         <button type="button" role="tab" aria-selected="false" data-tab="messages">Messages<span class="badge" id="bMsgs" hidden></span></button>
         <button type="button" role="tab" aria-selected="false" data-tab="formations">Formations</button>
         <button type="button" role="tab" aria-selected="false" data-tab="publications">Publications</button>
-        <button type="button" role="tab" aria-selected="false" data-tab="temoignages">Témoignages</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="temoignages">Témoignages</button>\n        <button type="button" role="tab" aria-selected="false" data-tab="career">PARATA CAREER<span class="badge" id="bCareer" hidden></span></button>
       </div>
       <div data-panel="commandes" class="stack" id="aOrders"></div>
       <div data-panel="messages" hidden><div class="split" id="aMsgs"></div></div>
@@ -34,7 +34,7 @@
         </div>
         <div class="stack more-row" id="aPubs"></div>
       </div>
-      <div data-panel="temoignages" class="stack" id="aQuotes" hidden></div>
+      <div data-panel="temoignages" class="stack" id="aQuotes" hidden></div>\n      <div data-panel="career" class="stack" id="aCareer" hidden></div>
     </div>
     <div class="wrap"><p class="loading" id="adminLoading">Vérification de l'accès…</p></div>
   </section>
