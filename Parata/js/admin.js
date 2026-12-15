@@ -294,3 +294,40 @@ async function moderateCareerJob(job,status){
  const {error}=await sb.from("career_jobs").update({status}).eq("id",job.id);
  if(error){alert(errText(error));return;}loadCareerModeration();
 }
+
+
+/* Publication d'offres externes : réservée à l'administration PARATA. */
+const externalCareerForm = $("#externalCareerForm");
+if (externalCareerForm) externalCareerForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("#extCareerMsg");
+  const url = $("#extUrl").value.trim();
+  if (!/^https:\/\//i.test(url)) { showAlert(msg, "error", "Le lien doit commencer par https://"); return; }
+  if (!externalCareerForm.checkValidity()) { externalCareerForm.reportValidity(); return; }
+  const { data: auth } = await sb.auth.getUser();
+  if (!auth?.user) { showAlert(msg, "error", "Session expirée. Reconnectez-vous."); return; }
+  const btn = externalCareerForm.querySelector('button[type="submit"]');
+  btn.disabled = true; btn.textContent = "Publication…";
+  const payload = {
+    owner_id: auth.user.id,
+    company_name: $("#extCompany").value.trim(),
+    title: $("#extTitle").value.trim(),
+    contract_type: $("#extType").value,
+    work_mode: $("#extMode").value,
+    location: $("#extLocation").value.trim() || null,
+    description: $("#extDescription").value.trim(),
+    requirements: $("#extRequirements").value.trim() || null,
+    salary_text: $("#extSalary").value.trim() || null,
+    contact_email: $("#extEmail").value.trim() || null,
+    expires_at: $("#extDeadline").value || null,
+    application_mode: "external",
+    application_url: url,
+    status: "published"
+  };
+  const { error } = await sb.from("career_jobs").insert(payload);
+  btn.disabled = false; btn.textContent = "Publier l’offre externe";
+  if (error) { showAlert(msg, "error", errText(error)); return; }
+  externalCareerForm.reset();
+  showAlert(msg, "ok", "L’offre externe est publiée dans PARATA CAREER.");
+  loadCareerModeration();
+});
